@@ -20,7 +20,15 @@
 
 ## 使用
 
-### 打包版（推荐）
+### 安装包（推荐给普通用户）
+
+运行 `dist\installer\图片转点阵工具-1.1.0-安装包.exe`，按向导安装即可：
+
+- 安装到当前用户目录（`%LOCALAPPDATA%\Programs\图片转点阵工具`），不需要管理员权限；
+- 自动创建开始菜单快捷方式，可选创建桌面快捷方式；
+- 在「设置 → 应用」或控制面板中可正常卸载。
+
+### 绿色版（免安装）
 
 双击 `dist\图片转点阵工具.exe`。程序会自己开一个独立窗口，任务栏有独立图标；
 重复双击只会激活已打开的窗口，不会开第二个。
@@ -69,12 +77,17 @@
 ## 重新打包
 
 ```powershell
+# 1. 生成绿色版单文件 exe（dist\图片转点阵工具.exe）
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\Build-Windows.ps1
+
+# 2. 生成安装包（dist\installer\图片转点阵工具-1.1.0-安装包.exe）
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\Build-Installer.ps1
 ```
 
-- 构建脚本会把 CSS、三个 JS、图标、WebView2 组件全部内联进 `dist\图片转点阵工具.exe`；
+- 构建脚本会把 CSS、三个 JS、图标、WebView2 组件全部内联进 exe，并做资源完整性校验、打印 SHA-256；
+- 安装包需要 [Inno Setup](https://jrsoftware.org/isinfo.php) 6 或 7（脚本自动查找 `ISCC.exe`）；
 - 依赖 `packaging\webview2\` 下的两个组件（`Microsoft.Web.WebView2.Core.dll`、`WebView2Loader.dll`），请勿删除；
-- 产物为单个 exe，无需安装。
+- 产物为单个绿色版 exe，或一个安装包，无需其他文件。
 
 ### 可选：代码签名
 
@@ -100,11 +113,15 @@ powershell -File packaging\Build-Windows.ps1 -SignPfx cert.pfx -SignPassword 密
 ├─ dot-matrix.js         核心渲染与导出（纯函数库，可单测）
 ├─ shape-editor.js       点形绘制器
 ├─ packaging\
-│  ├─ Build-Windows.ps1  打包脚本
-│  ├─ WindowsLauncher.cs WebView2 宿主启动器
-│  └─ webview2\          WebView2 SDK 组件（构建依赖）
-├─ tests\                Node 单元测试
-└─ dist\                 打包产物
+│  ├─ Build-Windows.ps1   绿色版打包脚本
+│  ├─ Build-Installer.ps1 安装包打包脚本
+│  ├─ installer.iss       Inno Setup 安装脚本
+│  ├─ WindowsLauncher.cs  WebView2 宿主启动器
+│  ├─ app.ico             安装包图标
+│  └─ webview2\           WebView2 SDK 组件（构建依赖）
+├─ tests\                 Node 单元测试
+├─ CHANGELOG.md           更新日志
+└─ dist\                  打包产物（exe、安装包、预览图）
 ```
 
 ## 测试
