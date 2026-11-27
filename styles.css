@@ -310,6 +310,14 @@ input[type="color"]::-webkit-color-swatch, input[type="color"]::-moz-color-swatc
 .drawing-toolbar, .drawing-actions, .drawing-width { display: flex; align-items: center; gap: 7px; }
 .drawing-toolbar { justify-content: space-between; }
 .drawing-toolbar .segmented button { padding-inline: 8px; }
+.drawing-toolbar #drawing-modes { flex: 1; }
+.drawing-toolbar #drawing-modes button { flex: 1; }
+.pixel-grid-control { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.pixel-stage { background-image: none; }
+.pixel-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.pixel-stage #pixel-overlay { pointer-events: none; }
+.pixel-stage canvas { image-rendering: pixelated; cursor: pointer; }
+.pixel-stage #pixel-overlay { cursor: default; }
 .drawing-width input { width: 3.6rem; }
 .drawing-stage { position: relative; justify-self: center; width: min(100%, 310px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 3px; background-color: var(--stage); background-image: linear-gradient(90deg, #676b575f 1px, transparent 1px), linear-gradient(#676b575f 1px, transparent 1px); background-size: 12.5% 12.5%; }
 .drawing-stage canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }

@@ -187,6 +187,39 @@ test("CSV：行数等于格子数除以列数", () => {
   assert.equal(rows[0].split(",").length, 3);
 });
 
+// ---------- customShapeFromGrid ----------
+
+test("像素点形：整块点亮合并为单个矩形", () => {
+  const shape = DotMatrix.customShapeFromGrid(2, 2, [1, 1, 1, 1], "像素图形");
+  assert.equal(shape.name, "像素图形");
+  assert.equal(shape.data, "M -0.5000 -0.5000 H 0.5000 V 0.5000 H -0.5000 Z");
+});
+
+test("像素点形：对角两格生成两个矩形", () => {
+  const shape = DotMatrix.customShapeFromGrid(2, 2, [1, 0, 0, 1], "像素图形");
+  assert.equal(shape.data, "M -0.5000 -0.5000 H 0.0000 V 0.0000 H -0.5000 Z M 0.0000 0.0000 H 0.5000 V 0.5000 H 0.0000 Z");
+});
+
+test("像素点形：单行网格坐标归一化到 -0.5~0.5", () => {
+  const shape = DotMatrix.customShapeFromGrid(4, 1, [0, 1, 1, 0], "像素图形");
+  assert.equal(shape.data, "M -0.5000 -0.2500 H 0.5000 V 0.2500 H -0.5000 Z");
+});
+
+test("像素点形：单个方块按包围盒撑满", () => {
+  const shape = DotMatrix.customShapeFromGrid(4, 4, [0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0], "像素图形");
+  assert.equal(shape.data, "M -0.5000 -0.5000 H 0.5000 V 0.5000 H -0.5000 Z");
+});
+
+test("像素点形：空格子被拒绝", () => {
+  assert.throws(() => DotMatrix.customShapeFromGrid(2, 2, [0, 0, 0, 0], "像素图形"), /请先点亮/);
+});
+
+test("像素点形：尺寸或数据不合法时报错", () => {
+  assert.throws(() => DotMatrix.customShapeFromGrid(0, 4, [], "像素图形"), /尺寸无效/);
+  assert.throws(() => DotMatrix.customShapeFromGrid(65, 1, new Array(65).fill(1), "像素图形"), /尺寸无效/);
+  assert.throws(() => DotMatrix.customShapeFromGrid(2, 2, [1, 0, 0], "像素图形"), /不一致/);
+});
+
 // ---------- 汇总 ----------
 
 let failed = 0;

@@ -1,7 +1,7 @@
 ﻿param(
     [string]$Owner = '',
     [string]$Repo = 'dot-matrix-tool',
-    [string]$Version = '1.1.0',
+    [string]$Version = '1.2.0',
     [string]$Branch = 'main',
     [string]$Token = '',
     [string]$NotesPath = ''
@@ -22,13 +22,15 @@ if (-not $Token) { throw '缺少 GitHub token：请设置环境变量 GITHUB_TOK
 if (-not $NotesPath) { $NotesPath = Join-Path $PSScriptRoot "release-notes-v$Version.md" }
 if (-not (Test-Path -LiteralPath $NotesPath -PathType Leaf)) { throw "找不到发布说明：$NotesPath" }
 
-$assets = @(
-    (Join-Path $projectDir 'dist\installer\图片转点阵工具-1.1.0-安装包.exe'),
-    (Join-Path $projectDir 'dist\图片转点阵工具.exe')
-)
-foreach ($asset in $assets) {
+$installer = Join-Path $projectDir "dist\installer\图片转点阵工具-$Version-安装包.exe"
+$portable = Join-Path $projectDir 'dist\图片转点阵工具.exe'
+foreach ($asset in @($installer, $portable)) {
     if (-not (Test-Path -LiteralPath $asset -PathType Leaf)) { throw "缺少发布产物：$asset" }
 }
+$uploads = @(
+    @{ Path = $installer; Name = "DotMatrixTool-$Version-Setup.exe" },
+    @{ Path = $portable; Name = "DotMatrixTool-$Version-portable.exe" }
+)
 
 $headers = @{
     Authorization          = "Bearer $Token"
@@ -40,7 +42,6 @@ $user = Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $headers -
 if (-not $Owner) { $Owner = $user.login }
 Write-Host "发布账号：$($user.login)，目标仓库：$Owner/$Repo"
 
-$repoInfo = $null
 try {
     $repoInfo = Invoke-RestMethod -Uri "https://api.github.com/repos/$Owner/$Repo" -Headers $headers -TimeoutSec 60
 } catch {
@@ -48,7 +49,6 @@ try {
 }
 Write-Host "仓库已存在：$($repoInfo.full_name)（$($repoInfo.visibility)）"
 
-# 分支统一为 main 并推送
 & $git -C $projectDir branch -M $Branch
 $existing = & $git -C $projectDir remote 2>$null
 if ($existing -contains 'origin') { & $git -C $projectDir remote remove origin }
@@ -58,7 +58,6 @@ $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-tok
 & $git -C $projectDir -c "http.https://github.com/.extraheader=AUTHORIZATION: Basic $basic" push -u origin $Branch
 if ($LASTEXITCODE -ne 0) { throw '推送代码失败。' }
 
-# 仓库描述与主页（失败不阻断发布）
 try {
     $patch = @{
         description = '离线图片转点阵 / 马赛克 / 条纹工具，WebView2 内嵌窗口，单文件运行'
@@ -71,7 +70,6 @@ try {
     Write-Host "仓库信息更新失败（忽略）：$($_.Exception.Message)"
 }
 
-# 创建 Release
 $notes = [IO.File]::ReadAllText($NotesPath)
 $payload = @{
     tag_name   = "v$Version"
@@ -84,15 +82,12 @@ $release = Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$Ow
     -Body ([Text.Encoding]::UTF8.GetBytes($payload)) -ContentType 'application/json; charset=utf-8'
 Write-Host "Release 已创建：$($release.html_url)"
 
-# 上传安装包与绿色版
-foreach ($asset in $assets) {
-    $name = Split-Path $asset -Leaf
-    $bytes = [IO.File]::ReadAllBytes($asset)
-    $encoded = [Uri]::EscapeDataString($name)
-    $uri = "https://uploads.github.com/repos/$Owner/$Repo/releases/$($release.id)/assets?name=$encoded"
-    $uploaded = Invoke-RestMethod -Method Post -Uri $uri -Headers $headers -Body $bytes `
+foreach ($upload in $uploads) {
+    $bytes = [IO.File]::ReadAllBytes($upload.Path)
+    $uri = "https://uploads.github.com/repos/$Owner/$Repo/releases/$($release.id)/assets?name=$($upload.Name)"
+    $asset = Invoke-RestMethod -Method Post -Uri $uri -Headers $headers -Body $bytes `
         -ContentType 'application/octet-stream' -TimeoutSec 600
-    Write-Host ("  已上传 {0}（{1:N0} 字节）" -f $name, $uploaded.size)
+    Write-Host ("  已上传 {0}（{1:N0} 字节）" -f $asset.name, $asset.size)
 }
 
 Write-Host ''

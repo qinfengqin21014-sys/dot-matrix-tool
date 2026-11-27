@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -13,8 +13,8 @@ using Microsoft.Web.WebView2.Core;
 [assembly: AssemblyTitle("图片转点阵工具")]
 [assembly: AssemblyProduct("图片转点阵工具")]
 [assembly: AssemblyDescription("离线图片点阵、马赛克和条纹编辑工具")]
-[assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 internal static class App
 {

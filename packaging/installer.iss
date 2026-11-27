@@ -3,7 +3,7 @@
 
 #define AppName "图片转点阵工具"
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "1.2.0"
 #endif
 #define AppExe "图片转点阵工具.exe"
 #define AppPublisher "图片转点阵工具"
@@ -32,7 +32,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=yes
 AppMutex=Local\DotMatrixToolApp
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.2.0.0
 VersionInfoProductName={#AppName}
 VersionInfoDescription={#AppName} 安装程序
 VersionInfoCompany={#AppPublisher}

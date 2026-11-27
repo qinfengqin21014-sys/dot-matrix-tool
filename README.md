@@ -5,7 +5,7 @@
 把照片变成点阵、马赛克、条纹风格的离线小工具。纯前端实现（HTML + CSS + Canvas），
 通过 WebView2 内嵌窗口打包成**单文件 Windows 程序**，双击即用，不需要打开浏览器，也不上传任何图片。
 
-当前版本：**1.1.0** ・ [下载最新版](https://github.com/qinfengqin21014-sys/dot-matrix-tool/releases/latest) ・ [更新日志](CHANGELOG.md)
+当前版本：**1.2.0** ・ [下载最新版](https://github.com/qinfengqin21014-sys/dot-matrix-tool/releases/latest) ・ [更新日志](CHANGELOG.md)
 
 ## 下载
 
@@ -13,13 +13,13 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `DotMatrixTool-1.1.0-Setup.exe` | 安装版：开始菜单快捷方式 + 标准卸载项 |
-| `DotMatrixTool-1.1.0-portable.exe` | 绿色版：单文件，免安装 |
+| `DotMatrixTool-1.2.0-Setup.exe` | 安装版：开始菜单快捷方式 + 标准卸载项 |
+| `DotMatrixTool-1.2.0-portable.exe` | 绿色版：单文件，免安装 |
 
 ## 功能
 
 - **点阵生成**：轮廓 / 明暗 / 抖动 / 描边四种模式，网点、像素马赛克、扫描条纹三种图形
-- **点形**：圆、方、十字、星、菱形等 6 种内置点形，支持导入 SVG 和内置绘图板自绘
+- **点形**：圆、方、十字、星、菱形等 6 种内置点形；「自定义图形」支持**像素网格**（8/16/24/32 逐格点亮）与**画笔**两种编辑方式，也可导入 SVG/图片
 - **排版**：自由间距 / 固定网格，可调点大小、间距、行列数
 - **配色**：单色、双色、保留原图颜色、渐变；渐变支持线性/径向/角度
 - **背景**：纯色或图片背景
@@ -33,7 +33,7 @@
 
 ### 安装包（推荐给普通用户）
 
-运行安装包 `DotMatrixTool-1.1.0-Setup.exe`（可从 Releases 下载，本地构建产物在 `dist\installer\`），按向导安装即可：
+运行安装包 `DotMatrixTool-1.2.0-Setup.exe`（可从 Releases 下载，本地构建产物在 `dist\installer\`），按向导安装即可：
 
 - 安装到当前用户目录（`%LOCALAPPDATA%\Programs\图片转点阵工具`），不需要管理员权限；
 - 自动创建开始菜单快捷方式，可选创建桌面快捷方式；
@@ -41,7 +41,7 @@
 
 ### 绿色版（免安装）
 
-双击 `DotMatrixTool-1.1.0-portable.exe`（本地构建产物为 `dist\图片转点阵工具.exe`）。程序会自己开一个独立窗口，任务栏有独立图标；
+双击 `DotMatrixTool-1.2.0-portable.exe`（本地构建产物为 `dist\图片转点阵工具.exe`）。程序会自己开一个独立窗口，任务栏有独立图标；
 重复双击只会激活已打开的窗口，不会开第二个。
 
 ### 源码模式（开发调试）
@@ -57,6 +57,10 @@
 放大镜视图：
 
 ![放大镜视图](docs/preview-lens.png)
+
+自定义点形编辑器（像素网格，可切换画笔）：
+
+![自定义点形](docs/preview-shape-editor.png)
 
 ## 运行要求
 
@@ -91,7 +95,7 @@
 # 1. 生成绿色版单文件 exe（dist\图片转点阵工具.exe）
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\Build-Windows.ps1
 
-# 2. 生成安装包（dist\installer\图片转点阵工具-1.1.0-安装包.exe）
+# 2. 生成安装包（dist\installer\图片转点阵工具-1.2.0-安装包.exe）
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\Build-Installer.ps1
 ```
 

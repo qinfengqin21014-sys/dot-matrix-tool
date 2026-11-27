@@ -107,6 +107,53 @@ const DotMatrix = (() => {
     return compileCustomShape({ name, data: path });
   }
 
+  // 由像素网格（columns × rows 的 0/1 数组）生成点形：相邻同宽的行会合并成一个矩形。
+  function customShapeFromGrid(columns, rows, cells, name) {
+    if (!Number.isInteger(columns) || !Number.isInteger(rows) || columns < 1 || rows < 1 || columns > 64 || rows > 64) {
+      throw new Error("像素网格尺寸无效。");
+    }
+    if (!cells || cells.length !== columns * rows) throw new Error("像素数据与网格尺寸不一致。");
+
+    const filled = (x, y) => (cells[y * columns + x] ? true : false);
+    const rectangles = [];
+    let previousRow = new Map();
+    for (let y = 0; y < rows; y += 1) {
+      const row = new Map();
+      let x = 0;
+      while (x < columns) {
+        if (!filled(x, y)) { x += 1; continue; }
+        const start = x;
+        while (x < columns && filled(x, y)) x += 1;
+        const key = `${start}:${x}`;
+        let rect = previousRow.get(key);
+        if (rect) rect.bottom = y + 1;
+        else {
+          rect = { left: start, right: x, top: y, bottom: y + 1 };
+          rectangles.push(rect);
+        }
+        row.set(key, rect);
+      }
+      previousRow = row;
+    }
+    if (!rectangles.length) throw new Error("请先点亮至少一个方块。");
+
+    // 和导入图片一致：按图形自身包围盒归一化，让任何大小的图形都撑满一个点。
+    let left = columns, right = 0, top = rows, bottom = 0;
+    for (const rect of rectangles) {
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+      top = Math.min(top, rect.top);
+      bottom = Math.max(bottom, rect.bottom);
+    }
+    const edge = Math.max(right - left, bottom - top);
+    const x = value => ((value - (left + right) / 2) / edge).toFixed(4);
+    const y = value => ((value - (top + bottom) / 2) / edge).toFixed(4);
+    const path = rectangles
+      .map(rect => `M ${x(rect.left)} ${y(rect.top)} H ${x(rect.right)} V ${y(rect.bottom)} H ${x(rect.left)} Z`)
+      .join(" ");
+    return compileCustomShape({ name, data: path });
+  }
+
   function layoutFor(image, settings) {
     const naturalWidth = image.naturalWidth;
     const naturalHeight = image.naturalHeight;
@@ -603,5 +650,5 @@ const DotMatrix = (() => {
     return lines.join("\r\n");
   }
 
-  return { layoutFor, rasterize, sampleCells, compileCustomShape, customShapeFromImage, createScene, draw, extensionImage, svg, csv };
+  return { layoutFor, rasterize, sampleCells, compileCustomShape, customShapeFromImage, customShapeFromGrid, createScene, draw, extensionImage, svg, csv };
 })();

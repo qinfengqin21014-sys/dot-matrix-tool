@@ -126,7 +126,7 @@ $artifactText = [Text.Encoding]::UTF8.GetString($artifactBytes)
 foreach ($marker in 'DotMatrix.Page.html', 'DotMatrix.WebView2.Core.dll', 'DotMatrix.WebView2Loader.dll') {
     if (-not $artifactText.Contains($marker)) { throw "产物缺少内嵌资源：$marker" }
 }
-foreach ($marker in 'id="matrix-canvas"', 'function createShowcaseSource', 'restoreDefaultSettings', 'deleteSavedCard') {
+foreach ($marker in 'id="matrix-canvas"', 'function createShowcaseSource', 'restoreDefaultSettings', 'deleteSavedCard', 'customShapeFromGrid', 'id="pixel-canvas"') {
     if (-not $artifactText.Contains($marker)) { throw "产物缺少界面代码：$marker" }
 }
 foreach ($marker in '<script src=', 'rel="stylesheet" href="styles.css"') {
