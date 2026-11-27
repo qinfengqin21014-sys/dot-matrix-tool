@@ -9,10 +9,12 @@
 | `DotMatrixTool-1.1.0-Setup.exe` | 安装版：开始菜单快捷方式 + 标准卸载项，安装到当前用户目录，无需管理员权限 |
 | `DotMatrixTool-1.1.0-portable.exe` | 绿色版：单文件，免安装 |
 
+安装包内含 `LICENSE` 与 `README.md`；本项目以 GPL-3.0 发布。
+
 校验值（SHA-256）：
 
 ```
-DotMatrixTool-1.1.0-Setup.exe  EA339335F0640BBF68153C0DED6E4311B164589C521666D2F6050AE3214ED1B2
+DotMatrixTool-1.1.0-Setup.exe  8120F111025BF84E1009BAF23B0289FFE6AB694AA0B22A17BE987128914D0059
 DotMatrixTool-1.1.0-portable.exe                A6774D5CCFF723322291652B9DA8C1E34F42464B431B44AA7F3586D26C173AF7
 ```
 
