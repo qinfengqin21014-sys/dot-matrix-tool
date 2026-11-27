@@ -47,6 +47,11 @@ node tests\dot-matrix.test.js                    # 单元测试
 
 完整变更见仓库内 [CHANGELOG.md](../CHANGELOG.md)。
 
+## 许可证
+
+本项目以 **GPL-3.0** 发布：https://github.com/qinfengqin21014-sys/dot-matrix-tool （tag `v1.1.0`）。
+你可以自由使用、修改、分发（含商用），但分发本项目或其衍生作品时必须同样以 GPL-3.0 公开对应源码并保留版权声明。
+第三方组件（Microsoft WebView2）不适用该许可证，详见仓库内 [THIRD-PARTY-NOTICES.md](https://github.com/qinfengqin21014-sys/dot-matrix-tool/blob/main/THIRD-PARTY-NOTICES.md)。
 ## 已知问题
 
 - 未签名，SmartScreen 会提示未知发布者。

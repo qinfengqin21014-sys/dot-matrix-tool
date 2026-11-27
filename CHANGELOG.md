@@ -24,6 +24,7 @@
 - 打包脚本增加产物校验（资源完整性、体积、外链检查）与 SHA-256 输出。
 - 新增可选的代码签名参数（`-SignThumbprint` / `-SignPfx`），默认不签名。
 - 补充 README、单元测试与界面预览图。
+- 项目以 **GPL-3.0** 许可证发布，补充 [LICENSE](LICENSE) 与 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 ### 已知问题
 

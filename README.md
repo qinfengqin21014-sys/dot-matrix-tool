@@ -1,5 +1,7 @@
 # 图片转点阵工具
 
+![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
+
 把照片变成点阵、马赛克、条纹风格的离线小工具。纯前端实现（HTML + CSS + Canvas），
 通过 WebView2 内嵌窗口打包成**单文件 Windows 程序**，双击即用，不需要打开浏览器，也不上传任何图片。
 
@@ -130,6 +132,8 @@ powershell -File packaging\Build-Windows.ps1 -SignPfx cert.pfx -SignPassword 密
 │  └─ webview2\           WebView2 SDK 组件（构建依赖）
 ├─ tests\                 Node 单元测试
 ├─ CHANGELOG.md           更新日志
+├─ LICENSE                GPL-3.0 许可证
+├─ THIRD-PARTY-NOTICES.md 第三方组件声明
 └─ dist\                  打包产物（exe、安装包、预览图）
 ```
 
@@ -147,3 +151,15 @@ node tests\dot-matrix.test.js
 - 导出走系统「另存为」对话框，浏览器源码模式下则由浏览器接管下载。
 - 「我的预设」保存在数据目录的 WebView2 profile 里，换机器或换数据目录不会自动同步。
 - 未做代码签名，从网络下载后首次运行可能遇到 SmartScreen 提示（「更多信息」→「仍要运行」）。
+
+## 许可证
+
+本项目采用 **GNU General Public License v3.0**（[LICENSE](LICENSE)）。
+
+- 你可以自由使用、修改、分发本项目，包括商业用途；
+- 但分发本项目或其衍生作品（含二进制）时，必须以同一许可证公开对应源码，并保留版权与许可声明；
+- 本软件按「现状」提供，不附带任何明示或暗示的担保。
+
+第三方组件（WebView2 等）不适用本许可证，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+Copyright (C) 2026 qinfengqin21014-sys
