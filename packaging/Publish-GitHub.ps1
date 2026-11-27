@@ -1,7 +1,7 @@
 ﻿param(
     [string]$Owner = '',
     [string]$Repo = 'dot-matrix-tool',
-    [string]$Version = '1.2.0',
+    [string]$Version = '1.2.1',
     [string]$Branch = 'main',
     [string]$Token = '',
     [string]$NotesPath = ''

@@ -433,7 +433,18 @@ function createShapeEditor(getShape, applyShape) {
       context.fill(initialShape.path);
       context.resetTransform();
     }
-    sampleBrushIntoPixels();
+    // 预设里的像素图形带有原始网格，直接还原，避免重新采样造成细节漂移。
+    const grid = initialShape && initialShape.grid;
+    const restorable = grid && grid.columns === grid.rows && grid.columns >= 4 && grid.columns <= 32
+      && Array.isArray(grid.cells) && grid.cells.length === grid.columns * grid.rows;
+    if (restorable) {
+      pixelLetter = grid.columns;
+      preferredGrid = pixelLetter;
+      gridSelect.value = String(pixelLetter);
+      pixels = Uint8Array.from(grid.cells, value => (value ? 1 : 0));
+    } else {
+      sampleBrushIntoPixels();
+    }
 
     mode = "pixel";
     for (const button of modes.querySelectorAll("button")) {

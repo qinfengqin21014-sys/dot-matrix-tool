@@ -220,6 +220,14 @@ test("像素点形：尺寸或数据不合法时报错", () => {
   assert.throws(() => DotMatrix.customShapeFromGrid(2, 2, [1, 0, 0], "像素图形"), /不一致/);
 });
 
+test("像素点形：返回原始网格供预设还原", () => {
+  const cells = [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const shape = DotMatrix.customShapeFromGrid(4, 4, cells, "像素图形");
+  assert.equal(shape.grid.columns, 4);
+  assert.equal(shape.grid.rows, 4);
+  assert.deepEqual(Array.from(shape.grid.cells), cells);
+  assert.ok(shape.path, "仍应带 Path2D");
+});
 // ---------- 汇总 ----------
 
 let failed = 0;

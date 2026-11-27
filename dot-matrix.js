@@ -151,7 +151,10 @@ const DotMatrix = (() => {
     const path = rectangles
       .map(rect => `M ${x(rect.left)} ${y(rect.top)} H ${x(rect.right)} V ${y(rect.bottom)} H ${x(rect.left)} Z`)
       .join(" ");
-    return compileCustomShape({ name, data: path });
+    const shape = compileCustomShape({ name, data: path });
+    // 记住原始网格，保存预设后重新打开可以逐格还原，不必重新采样。
+    shape.grid = { columns, rows, cells: Array.from(cells, value => (value ? 1 : 0)) };
+    return shape;
   }
 
   function layoutFor(image, settings) {

@@ -525,6 +525,7 @@
     customShapeRequest += 1;
     try {
       const restoredShape = card.settings.shape === "custom" ? DotMatrix.compileCustomShape(card.customShape) : null;
+      if (restoredShape && card.customShape && card.customShape.grid) restoredShape.grid = card.customShape.grid;
       const asset = card.asset;
       const image = asset ? await decodeImage(new File([asset.blob], asset.name, { type: asset.blob.type })) : null;
       if (request !== presetRestoreRequest || backgroundVersion !== backgroundRequest) {
@@ -586,7 +587,15 @@
       const values = Object.fromEntries(Object.entries(controls).filter(([key]) => key !== "csvType")
         .map(([key, input]) => [key, input.type === "checkbox" ? input.checked : input.value]));
       const asset = state.background === "image" && backgroundImage ? { blob: backgroundImage.blob, name: backgroundImage.name } : null;
-      const shapeAsset = state.shape === "custom" && customShape ? { name: customShape.name, data: customShape.data } : null;
+      const shapeAsset = state.shape === "custom" && customShape
+        ? {
+          name: customShape.name,
+          data: customShape.data,
+          grid: customShape.grid
+            ? { columns: customShape.grid.columns, rows: customShape.grid.rows, cells: Array.from(customShape.grid.cells) }
+            : null,
+        }
+        : null;
       const card = { id: crypto.randomUUID(), name, settings, values, asset, customShape: shapeAsset, savedAt: Date.now(), thumbnail: await presetThumbnail() };
       await withPresetStore("readwrite", store => store.add(card));
       savedPresets.set(card.id, card);
