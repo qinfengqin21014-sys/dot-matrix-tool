@@ -1,0 +1,433 @@
+<div id="dot-matrix-concepts" class="viz-carousel" aria-label="点阵工具的两套完整方案" data-previous-label="上一套" data-next-label="下一套">
+  <section class="concept-variant" data-variant="分版印刷台" aria-label="分版印刷台" data-concept="press">
+    <div class="concept-window press-station">
+      <header class="concept-top">
+        <h2><i aria-hidden="true" class="press-icon"></i>分版印刷台</h2>
+        <span data-file>折扇习作.png</span>
+        <button type="button" class="concept-primary" data-export aria-expanded="false">导出成品</button>
+      </header>
+      <div class="press-main">
+        <aside class="layer-stack" aria-label="印版层">
+          <div class="layer-label">印版层</div>
+          <button type="button" class="layer" data-layer="source" aria-pressed="false"><i class="layer-sample source-chip" aria-hidden="true"></i><span>底图 <small>替换素材</small></span></button>
+          <button type="button" class="layer" data-layer="screen" aria-pressed="true"><i class="layer-sample screen-chip" aria-hidden="true"></i><span>网版 <small>设置点阵</small></span></button>
+          <button type="button" class="layer" data-layer="finish" aria-pressed="false"><i class="layer-sample finish-chip" aria-hidden="true"></i><span>印面 <small>选择底色</small></span></button>
+          <button type="button" class="import-link" data-import>导入图片</button>
+          <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </aside>
+        <div class="press-area">
+          <div class="press-metal">
+            <figure class="press-paper">
+              <div class="paper-rules" aria-hidden="true"></div>
+              <canvas width="720" height="420" data-main role="img" aria-label="折扇形状的印版预览"></canvas>
+              <figcaption><span data-stage-label>网版校样</span><span>720 × 420</span></figcaption>
+            </figure>
+          </div>
+          <div class="press-edit">
+            <div class="press-settings" data-settings="source" hidden><span>原图</span><button type="button" data-import>替换图片</button></div>
+            <div class="press-settings" data-settings="screen">
+              <div class="press-shape" role="group" aria-label="网版图形">
+                <button type="button" data-shape="dots" aria-pressed="true">圆点</button>
+                <button type="button" data-shape="stripes" aria-pressed="false">条纹</button>
+                <button type="button" data-shape="mosaic" aria-pressed="false">方点</button>
+              </div>
+              <label class="press-pitch">点距 <input type="range" min="4" max="20" value="9" data-pitch aria-label="网版点距"> <output data-pitch-read>9 px</output></label>
+            </div>
+            <div class="press-settings" data-settings="finish" hidden>
+              <div class="press-shape" role="group" aria-label="印面底色">
+                <button type="button" data-paper="#fcf8ed" aria-pressed="true">本白纸</button>
+                <button type="button" data-paper="#eadac2" aria-pressed="false">浅牛皮</button>
+                <button type="button" data-paper="#e2ebe2" aria-pressed="false">灰绿纸</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="concept-export" data-export-panel role="region" aria-label="导出设置" hidden>
+        <div><strong>导出成品</strong><button type="button" data-close-export aria-label="关闭导出设置">关闭</button></div>
+        <p><span>文件格式</span><b>PNG</b></p>
+        <p><span>输出尺寸</span><b>720 × 420 px</b></p>
+        <p><span>导出范围</span><b>图形与底色</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept-variant" data-variant="画布实验室" aria-label="画布实验室" data-concept="lab" hidden>
+    <div class="concept-window canvas-lab">
+      <header class="concept-top">
+        <h2><i aria-hidden="true" class="lab-icon"></i>画布实验室</h2>
+        <button type="button" class="lab-import" data-import>导入图片</button>
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button type="button" class="concept-primary" data-export aria-expanded="false">检查导出</button>
+      </header>
+      <div class="lab-main">
+        <div class="lab-image">
+          <canvas width="720" height="420" data-main role="img" aria-label="折扇原图与点阵之间的对比画面"></canvas>
+          <div class="lab-view" role="group" aria-label="画布视图">
+            <button type="button" data-lab-view="effect" aria-pressed="false">结果</button>
+            <button type="button" data-lab-view="compare" aria-pressed="true">对比</button>
+          </div>
+          <div class="lab-split" data-lab-split>
+            <span aria-hidden="true">原图</span><span aria-hidden="true">点阵</span>
+            <input type="range" min="12" max="88" value="47" aria-label="移动原图和点阵的分界线">
+            <i aria-hidden="true"></i>
+          </div>
+          <span class="lab-file" data-file>折扇习作.png</span>
+        </div>
+        <div class="lab-dock">
+          <div class="lab-slider">
+            <label>当前点距 <output data-pitch-read>9 px</output><input type="range" min="4" max="20" value="9" data-pitch aria-label="点距"></label>
+          </div>
+          <div class="lab-tests" role="group" aria-label="切换点距试片">
+            <button type="button" data-test="5" aria-pressed="false"><canvas width="144" height="72" aria-hidden="true"></canvas><span>5 px</span></button>
+            <button type="button" data-test="9" aria-pressed="true"><canvas width="144" height="72" aria-hidden="true"></canvas><span>9 px</span></button>
+            <button type="button" data-test="13" aria-pressed="false"><canvas width="144" height="72" aria-hidden="true"></canvas><span>13 px</span></button>
+            <button type="button" data-test="19" aria-pressed="false"><canvas width="144" height="72" aria-hidden="true"></canvas><span>19 px</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="concept-export" data-export-panel role="region" aria-label="导出检查" hidden>
+        <div><strong>导出检查</strong><button type="button" data-close-export aria-label="关闭导出检查">关闭</button></div>
+        <p><span>文件格式</span><b>PNG</b></p>
+        <p><span>输出尺寸</span><b>720 × 420 px</b></p>
+        <p><span>导出范围</span><b>完整点阵</b></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+#dot-matrix-concepts .concept-window {
+  position:relative; height:460px; display:grid; grid-template-rows:54px minmax(0,1fr);
+  overflow:hidden; font:13px/1.45 "Segoe UI Variable Text","Microsoft YaHei","PingFang SC",sans-serif;
+  text-align:start;
+}
+#dot-matrix-concepts *, #dot-matrix-concepts *::before, #dot-matrix-concepts *::after {box-sizing:border-box}
+#dot-matrix-concepts [hidden] {display:none!important}
+#dot-matrix-concepts .concept-top {display:flex; align-items:center; gap:12px; padding:0 14px; border-bottom:1px solid var(--edge)}
+#dot-matrix-concepts .concept-top h2 {display:flex; align-items:center; gap:8px; font-size:16px; margin:0; font-weight:740; white-space:nowrap}
+#dot-matrix-concepts .concept-top h2 i {display:block; flex:none; width:18px; height:18px}
+#dot-matrix-concepts .concept-top > span {margin-left:auto; color:var(--quiet); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#dot-matrix-concepts .concept-top > button:last-child {margin-left:auto}
+#dot-matrix-concepts .concept-window button, #dot-matrix-concepts .concept-window input {font:inherit}
+#dot-matrix-concepts .concept-window button {min-height:30px; padding:4px 8px; border:1px solid var(--edge); border-radius:4px; color:inherit; background:var(--control); white-space:nowrap}
+#dot-matrix-concepts .concept-window button:focus-visible, #dot-matrix-concepts .concept-window input:focus-visible {outline:2px solid var(--focus); outline-offset:2px}
+#dot-matrix-concepts .concept-window button:hover {border-color:var(--focus)}
+#dot-matrix-concepts .concept-window button[aria-pressed="true"],
+#dot-matrix-concepts .concept-window .concept-primary {border-color:var(--strong); color:var(--on-strong); background:var(--strong); font-weight:670}
+#dot-matrix-concepts .concept-window input[type="range"] {min-width:0; margin:0; accent-color:var(--strong)}
+#dot-matrix-concepts .concept-window figure {margin:0; min-width:0; min-height:0}
+#dot-matrix-concepts .concept-window canvas {display:block; width:100%; min-width:0; min-height:0}
+#dot-matrix-concepts .concept-export {position:absolute; z-index:4; top:57px; right:10px; width:min(240px,calc(100% - 20px)); padding:9px 11px; border:1px solid var(--edge); border-radius:6px; background:var(--panel); box-shadow:0 5px 20px #0003}
+#dot-matrix-concepts .concept-export > div, #dot-matrix-concepts .concept-export p {display:flex; align-items:center; justify-content:space-between; gap:6px}
+#dot-matrix-concepts .concept-export p {margin:7px 0 0; border-top:1px solid var(--edge); padding-top:7px; color:var(--quiet)}
+
+#dot-matrix-concepts .press-station {
+  --edge:#baa99b; --quiet:#67544b; --strong:#9c3426; --on-strong:#fff8ed; --focus:#a93825; --control:#efe5d7; --panel:#f9f2e5;
+  color:#392b24; background:#f2e8dc; border:1px solid #a58f7d; border-radius:6px;
+}
+#dot-matrix-concepts .press-station .concept-top {background:#f9f2e5}
+#dot-matrix-concepts .press-icon {color:#9c3426; border:1px solid currentColor; background:radial-gradient(circle,currentColor 1px,transparent 1.25px) center / 5px 5px}
+#dot-matrix-concepts .press-main {display:grid; grid-template-columns:159px minmax(0,1fr); min-height:0}
+#dot-matrix-concepts .layer-stack {display:grid; align-content:start; gap:9px; min-width:0; padding:14px 10px; border-right:1px solid var(--edge); background:#f1e4d2}
+#dot-matrix-concepts .layer-label {font-size:11px; font-weight:700; color:#634b40}
+#dot-matrix-concepts .concept-window button.layer {
+  display:grid; grid-template-columns:32px minmax(0,1fr); gap:8px; align-items:center; width:100%; min-height:48px; padding:5px; text-align:left; background:#fcf3e5; border-radius:3px;
+}
+#dot-matrix-concepts .concept-window button.layer[aria-pressed="true"] {background:#9c3426; color:#fff8ed}
+#dot-matrix-concepts .layer small {display:block; font-size:11px; opacity:.92}
+#dot-matrix-concepts .layer-sample {height:29px; background-color:#f9edde; border:1px solid #d1a494}
+#dot-matrix-concepts .source-chip {background:linear-gradient(143deg,#aa5d47 4%,#e9b78d 48%,#82402d 52%,#d58b5f 89%)}
+#dot-matrix-concepts .screen-chip {background:#ffebda radial-gradient(circle,#9c3426 1px, transparent 1.4px) center / 5px 5px}
+#dot-matrix-concepts .finish-chip {background:linear-gradient(125deg,#fef6e7 71%,#c3a88d 72%,#e2c9ac 74%)}
+#dot-matrix-concepts .concept-window .import-link {justify-self:start; margin-top:3px}
+#dot-matrix-concepts .press-area {display:grid; grid-template-rows:minmax(0,1fr) auto; min-width:0; min-height:0}
+#dot-matrix-concepts .press-metal {display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); min-width:0; min-height:0; padding:13px; background:#d8c2ae}
+#dot-matrix-concepts .press-paper {position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; padding:7px 9px; background:#fcf8ed; border:1px solid #baa494; box-shadow:0 2px 6px #44281929}
+#dot-matrix-concepts .press-paper canvas {height:100%; object-fit:contain}
+#dot-matrix-concepts .paper-rules {position:absolute; inset:6px; color:#855a4a; pointer-events:none; background:
+  linear-gradient(currentColor,currentColor) top left/9px 1px,
+  linear-gradient(currentColor,currentColor) top left/1px 9px,
+  linear-gradient(currentColor,currentColor) bottom right/9px 1px,
+  linear-gradient(currentColor,currentColor) bottom right/1px 9px;
+  background-repeat:no-repeat}
+#dot-matrix-concepts .press-paper figcaption {display:flex; justify-content:space-between; gap:7px; padding:4px 2px 0; font-size:11px; color:#684c40; border-top:1px solid #c2ad9a}
+#dot-matrix-concepts .press-edit {padding:9px; border-top:1px solid var(--edge); background:#fbf2e4}
+#dot-matrix-concepts .press-settings {display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px}
+#dot-matrix-concepts .press-shape {display:flex; gap:3px; flex:none}
+#dot-matrix-concepts .press-pitch {display:flex; min-width:0; gap:6px; align-items:center; white-space:nowrap}
+#dot-matrix-concepts .press-pitch input {width:clamp(33px,9vw,115px)}
+#dot-matrix-concepts .press-pitch output {min-width:36px; text-align:end; font-variant-numeric:tabular-nums}
+
+#dot-matrix-concepts .canvas-lab {
+  --edge:#514768; --quiet:#d0c6de; --strong:#e3d5ff; --on-strong:#251938; --focus:#d9baff; --control:#2e233f; --panel:#2e233f;
+  color:#f7f0ff; background:#241a34; border:1px solid #54446a; border-radius:11px;
+}
+#dot-matrix-concepts .lab-icon {border-radius:50%; border:1px solid #d1aaff; background:linear-gradient(90deg,#d1aaff 50%, transparent 50%)}
+#dot-matrix-concepts .lab-main {display:grid; grid-template-rows:minmax(0,1fr) auto; min-height:0; gap:9px; padding:10px}
+#dot-matrix-concepts .lab-image {position:relative; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); container-type:size; min-width:0; min-height:0; background:#e2d6f1; border-radius:6px; overflow:hidden}
+#dot-matrix-concepts .lab-image canvas {height:100%; object-fit:contain}
+#dot-matrix-concepts .lab-view {position:absolute; z-index:2; top:8px; right:8px; display:flex; gap:3px; padding:3px; border-radius:5px; background:#251a35; color:#f7f0ff}
+#dot-matrix-concepts .lab-view button {min-height:26px}
+#dot-matrix-concepts .lab-split {position:absolute; top:50%; left:50%; width:min(100%,calc(100cqh * 720 / 420)); height:min(100%,calc(100cqw * 420 / 720)); transform:translate(-50%,-50%); color:#3d2553; --split:47%; pointer-events:none}
+#dot-matrix-concepts .lab-split span {position:absolute; bottom:10px; color:#2f2041; font-size:11px}
+#dot-matrix-concepts .lab-split span:first-child {left:8px}
+#dot-matrix-concepts .lab-split span:nth-child(2) {right:8px}
+#dot-matrix-concepts .lab-split > i {position:absolute; left:var(--split); top:0; height:100%; width:1px; background:#613d7a; pointer-events:none}
+#dot-matrix-concepts .lab-split > i::before {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); content:"↔"; display:grid; place-items:center; width:27px; height:27px; border-radius:50%; background:#46285c; color:#fff}
+#dot-matrix-concepts .lab-split input[type="range"] {position:absolute; inset:25% 12% 22%; width:76%; opacity:0; pointer-events:auto; cursor:ew-resize}
+#dot-matrix-concepts .lab-split input:focus-visible + i::before {outline:2px solid #46285c; outline-offset:3px}
+#dot-matrix-concepts .lab-file {position:absolute; top:10px; left:8px; color:#4a2e5d; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:52%}
+#dot-matrix-concepts .lab-dock {display:grid; grid-template-columns:minmax(95px,20%) minmax(0,1fr); align-items:center; gap:9px}
+#dot-matrix-concepts .lab-slider label {display:block; color:#d0c6de; font-size:11px}
+#dot-matrix-concepts .lab-slider output {display:block; color:#f6edff; font:680 23px/1.3 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums}
+#dot-matrix-concepts .lab-slider input {width:100%; display:block}
+#dot-matrix-concepts .lab-tests {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; min-width:0}
+#dot-matrix-concepts .lab-tests button {min-width:0; min-height:62px; padding:3px; color:#f7f0ff; text-align:left}
+#dot-matrix-concepts .lab-tests canvas {height:34px; object-fit:cover; background:#e2d6f1; border-radius:2px}
+#dot-matrix-concepts .lab-tests span {padding-inline:3px; font-size:11px}
+
+@media(max-width:560px) {
+  #dot-matrix-concepts .concept-window {height:455px}
+  #dot-matrix-concepts .concept-top {padding-inline:8px; gap:6px}
+  #dot-matrix-concepts .concept-top h2 {font-size:14px; gap:6px}
+  #dot-matrix-concepts .concept-top > span {font-size:11px}
+  #dot-matrix-concepts .press-main {grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr)}
+  #dot-matrix-concepts .layer-stack {grid-template-columns:repeat(3,minmax(0,1fr)) auto; align-items:center; gap:3px; padding:6px; border-right:0; border-bottom:1px solid var(--edge)}
+  #dot-matrix-concepts .layer-label, #dot-matrix-concepts .layer small, #dot-matrix-concepts .layer-sample {display:none}
+  #dot-matrix-concepts .concept-window button.layer {grid-template-columns:minmax(0,1fr); min-height:32px; text-align:center}
+  #dot-matrix-concepts .concept-window .import-link {margin-top:0; padding-inline:4px}
+  #dot-matrix-concepts .press-metal {padding:7px}
+  #dot-matrix-concepts .press-edit {padding:6px}
+  #dot-matrix-concepts .press-settings {gap:4px}
+  #dot-matrix-concepts .press-shape button {padding-inline:4px}
+  #dot-matrix-concepts .press-pitch {gap:3px; font-size:12px}
+  #dot-matrix-concepts .lab-main {padding:6px}
+  #dot-matrix-concepts .lab-dock {grid-template-columns:minmax(69px,22%) minmax(0,1fr); gap:5px}
+  #dot-matrix-concepts .lab-tests {gap:3px}
+  #dot-matrix-concepts .lab-tests button {min-height:56px; padding:2px}
+  #dot-matrix-concepts .lab-tests canvas {height:29px}
+  #dot-matrix-concepts .lab-tests span {padding-inline:1px}
+}
+@media(pointer:coarse) {
+  #dot-matrix-concepts .concept-window button {min-height:42px}
+  #dot-matrix-concepts .lab-view button {min-height:35px}
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("dot-matrix-concepts");
+  const width = 720, height = 420;
+  const tau = 2 * Math.PI;
+
+  function createCanvas() {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    return canvas;
+  }
+
+  function createSample() {
+    const sample = createCanvas();
+    const ink = sample.getContext("2d");
+    const hub = {x:395,y:354};
+    const tips = [];
+    const folds = 28;
+    for (let index = 0; index <= folds; index += 1) {
+      const t = index / folds;
+      const angle = -Math.PI + t * Math.PI * 0.94;
+      const radius = 242 + 24 * Math.sin(t * Math.PI) + 25 * Math.sin(1 + t * Math.PI * 1.5);
+      const scallop = index % 2 === 0 ? 1 : 0.973;
+      tips.push({x:hub.x + Math.cos(angle) * radius * scallop, y:hub.y + Math.sin(angle) * radius * scallop * 1.02 - t * 35});
+    }
+    for (let index = 0; index < folds; index += 1) {
+      const a = tips[index], b = tips[index + 1];
+      const mid = {x:(a.x + b.x) / 2, y:(a.y + b.y) / 2};
+      const light = 43 + 10 * Math.sin(index / folds * Math.PI * 0.9) + (index % 2 ? -11 : 12);
+      const shade = ink.createLinearGradient(hub.x,hub.y,mid.x,mid.y);
+      shade.addColorStop(0,"#542722");
+      shade.addColorStop(0.47,"hsl(16 62% " + light + "%)");
+      shade.addColorStop(0.88,"hsl(22 67% " + (light + 12) + "%)");
+      shade.addColorStop(1,"hsl(27 56% " + (light + 8) + "%)");
+      ink.beginPath();
+      ink.moveTo(hub.x,hub.y);
+      ink.quadraticCurveTo((a.x + hub.x) / 2 + 24,(a.y + hub.y) / 2 - 21,a.x,a.y);
+      ink.quadraticCurveTo(mid.x - 3,mid.y - 4,b.x,b.y);
+      ink.quadraticCurveTo((b.x + hub.x) / 2 + 24,(b.y + hub.y) / 2 - 21,hub.x,hub.y);
+      ink.closePath();
+      ink.fillStyle = shade;
+      ink.fill();
+      ink.strokeStyle = "hsl(19 60% " + (light - 12) + "%)";
+      ink.lineWidth = 0.7;
+      ink.stroke();
+    }
+    ink.fillStyle = "#6b3327";
+    ink.beginPath();
+    ink.arc(hub.x,hub.y,7,0,tau);
+    ink.fill();
+    ink.fillStyle = "#e0a56e";
+    ink.beginPath();
+    ink.arc(hub.x - 1,hub.y - 2,3,0,tau);
+    ink.fill();
+    return sample;
+  }
+  const sample = createSample();
+
+  for (const variant of root.querySelectorAll("[data-concept]")) {
+    const isPress = variant.dataset.concept === "press";
+    const main = variant.querySelector("[data-main]");
+    const ink = main.getContext("2d");
+    const filePicker = variant.querySelector('input[type="file"]');
+    const label = variant.querySelector("[data-file]");
+    const pitch = variant.querySelector("[data-pitch]");
+    const readout = variant.querySelector("[data-pitch-read]");
+    const exportButton = variant.querySelector("[data-export]");
+    const exportPanel = variant.querySelector("[data-export-panel]");
+    const stage = variant.querySelector(".press-paper");
+    const split = variant.querySelector("[data-lab-split]");
+    const splitInput = split?.querySelector("input");
+    const layerButtons = [...variant.querySelectorAll("[data-layer]")];
+    const shapeButtons = [...variant.querySelectorAll("[data-shape]")];
+    const paperButtons = [...variant.querySelectorAll("[data-paper]")];
+    const viewButtons = [...variant.querySelectorAll("[data-lab-view]")];
+    const testButtons = [...variant.querySelectorAll("[data-test]")];
+    const color = isPress ? "#9f3929" : "#44205f";
+    const matrix = createCanvas();
+    let source = sample, pixels, pitchValue = 9, shape = "dots", layer = "screen", view = "compare", paper = "#fcf8ed";
+    let loadRequest = 0;
+
+    function getPixels() {
+      pixels = source.getContext("2d").getImageData(0,0,width,height).data;
+    }
+    function drawMarks(surface,gap,mode) {
+      const ctx = surface.getContext("2d");
+      ctx.clearRect(0,0,width,height);
+      ctx.fillStyle = color;
+      for (let y = gap / 2; y < height; y += gap) {
+        for (let x = gap / 2; x < width; x += gap) {
+          const index = (Math.floor(y) * width + Math.floor(x)) * 4;
+          const alpha = pixels[index + 3] / 255;
+          if (!alpha) continue;
+          const luminance = (0.21 * pixels[index] + 0.72 * pixels[index + 1] + 0.07 * pixels[index + 2]) / 255;
+          const size = 0.46 * gap * Math.sqrt((1 - 0.83 * luminance) * alpha);
+          if (mode === "dots") {
+            ctx.beginPath();
+            ctx.arc(x,y,size,0,tau);
+            ctx.fill();
+          } else if (mode === "stripes") {
+            ctx.fillRect(x - gap / 2,y - size / 2,gap,size);
+          } else {
+            ctx.fillRect(x - size,y - size,2 * size,2 * size);
+          }
+        }
+      }
+    }
+    function draw(compareOnly = false) {
+      readout.textContent = pitchValue + " px";
+      if (!compareOnly) drawMarks(matrix,pitchValue,shape);
+      ink.clearRect(0,0,width,height);
+      if (isPress) {
+        stage.style.background = layer === "finish" ? paper : "#fcf8ed";
+        ink.drawImage(layer === "source" ? source : matrix,0,0);
+      } else {
+        ink.drawImage(matrix,0,0);
+        split.hidden = view !== "compare";
+        if (view === "compare") {
+          const ratio = Number(splitInput.value) / 100;
+          split.style.setProperty("--split",(ratio * 100) + "%");
+          ink.save();
+          ink.beginPath();
+          ink.rect(0,0,width * ratio,height);
+          ink.clip();
+          ink.clearRect(0,0,width,height);
+          ink.drawImage(source,0,0);
+          ink.restore();
+        }
+      }
+    }
+    function setPressed(buttons, selected) {
+      for (const button of buttons) button.setAttribute("aria-pressed",String(button === selected));
+    }
+    function setPitch(value) {
+      pitchValue = Number(value);
+      pitch.value = value;
+      setPressed(testButtons, testButtons.find(button => Number(button.dataset.test) === pitchValue));
+      draw();
+    }
+    function setupSlips() {
+      if (!testButtons.length) return;
+      const proof = createCanvas();
+      for (const button of testButtons) {
+        const strip = button.querySelector("canvas");
+        const ctx = strip.getContext("2d");
+        drawMarks(proof,Number(button.dataset.test),"dots");
+        ctx.clearRect(0,0,strip.width,strip.height);
+        ctx.drawImage(proof,280,141,216,108,0,0,strip.width,strip.height);
+      }
+    }
+
+    for (const button of variant.querySelectorAll("[data-import]")) button.addEventListener("click",() => filePicker.click());
+    filePicker.addEventListener("change",async () => {
+      const file = filePicker.files[0];
+      if (!file) return;
+      const request = ++loadRequest;
+      try {
+        const image = await createImageBitmap(file);
+        if (request !== loadRequest) { image.close(); return; }
+        const next = createCanvas();
+        const factor = Math.min(width / image.width,height / image.height);
+        const w = image.width * factor, h = image.height * factor;
+        next.getContext("2d").drawImage(image,(width-w)/2,(height-h)/2,w,h);
+        image.close();
+        source = next;
+        label.textContent = file.name;
+        getPixels();
+        setupSlips();
+        draw();
+      } catch {
+        if (request === loadRequest) label.textContent = "无法读取这张图片";
+      } finally {
+        if (request === loadRequest) filePicker.value = "";
+      }
+    });
+    for (const button of layerButtons) button.addEventListener("click",() => {
+      layer = button.dataset.layer;
+      setPressed(layerButtons,button);
+      for (const settings of variant.querySelectorAll("[data-settings]")) settings.hidden = settings.dataset.settings !== layer;
+      variant.querySelector("[data-stage-label]").textContent = {source:"原图",screen:"网版校样",finish:"印面校样"}[layer];
+      draw(true);
+    });
+    for (const button of shapeButtons) button.addEventListener("click",() => {
+      shape = button.dataset.shape;
+      setPressed(shapeButtons,button);
+      draw();
+    });
+    for (const button of paperButtons) button.addEventListener("click",() => {
+      paper = button.dataset.paper;
+      setPressed(paperButtons,button);
+      draw(true);
+    });
+    for (const button of viewButtons) button.addEventListener("click",() => {
+      view = button.dataset.labView;
+      setPressed(viewButtons,button);
+      draw(true);
+    });
+    for (const button of testButtons) button.addEventListener("click",() => setPitch(button.dataset.test));
+    pitch.addEventListener("input",() => setPitch(pitch.value));
+    splitInput?.addEventListener("input",() => draw(true));
+    exportButton.addEventListener("click",() => {
+      exportPanel.hidden = !exportPanel.hidden;
+      exportButton.setAttribute("aria-expanded",String(!exportPanel.hidden));
+    });
+    variant.querySelector("[data-close-export]").addEventListener("click",() => {
+      exportPanel.hidden = true;
+      exportButton.setAttribute("aria-expanded","false");
+      exportButton.focus();
+    });
+    getPixels();
+    setupSlips();
+    draw();
+  }
+})();
+</script>

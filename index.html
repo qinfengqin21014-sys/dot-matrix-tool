@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="在浏览器中把图片转换为点阵，导出 PNG、SVG、JPG 或 CSV。">
+  <title>图片转点阵</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="dot-matrix.js" defer></script>
+  <script src="shape-editor.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 5"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="15" y="4" width="5" height="5" rx="1"/><rect x="4" y="15" width="5" height="5" rx="1"/><rect x="15" y="15" width="5" height="5" rx="1"/></symbol>
+    <symbol id="icon-compare" viewBox="0 0 24 24"><path d="M12 3v18M8.5 5H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h3.5m7-14H19a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-3.5"/></symbol>
+    <symbol id="icon-lens" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4M11 8v6m-3-3h6"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M5 4v7m0 4v5m7-16v3m0 4v9m7-16v11m0 4v1M2 11h6m1-4h6m1 8h6"/></symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="m4 16-.5 4.5L8 20 20.1 7.9a1.4 1.4 0 0 0 0-2L18.2 4a1.4 1.4 0 0 0-2 0L4 16Zm10.5-10.3 3.8 3.8"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V5.6A1.6 1.6 0 0 1 11.1 4h1.8a1.6 1.6 0 0 1 1.6 1.6V7m-8 0 .9 12.2A1.6 1.6 0 0 0 9 20.7h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10.2 11v6m3.6-6v6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <h1>图片转点阵</h1>
+    </div>
+    <div class="header-actions">
+      <span class="privacy"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg> 本机处理</span>
+      <button class="button secondary" id="replace-image" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg> 替换图片
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="preview" aria-label="图片预览">
+      <div class="preview-toolbar">
+        <div class="segmented view-switch" role="group" aria-label="预览方式" id="view-options">
+          <button type="button" data-value="matrix" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> 效果</button>
+          <button type="button" data-value="original" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg> 原图</button>
+          <button type="button" data-value="compare" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg> 对比</button>
+          <button type="button" data-value="lens" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="#icon-lens"/></svg> 透镜</button>
+        </div>
+        <span class="preview-filename" id="filename"></span>
+      </div>
+      <div class="lens-size-controls" id="lens-size-controls" hidden>
+        <label for="lens-size">透镜直径</label>
+        <input type="range" id="lens-size" min="10" max="100" value="40">
+        <span id="lens-size-value" aria-hidden="true">40%</span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-intro">
+            <h2>导入图片</h2>
+            <p>拖到画布，或选择本机文件。</p>
+            <div class="import-actions">
+              <button class="button primary" id="open-image" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-upload"/></svg> 选择图片</button>
+              <button class="button secondary" id="try-sample" type="button">试用样图</button>
+            </div>
+            <p class="file-types">PNG、JPG、WebP</p>
+          </div>
+          <figure class="empty-proof" aria-labelledby="proof-caption">
+            <div class="proof-artwork" id="proof-artwork">
+              <canvas class="empty-art" id="empty-art" width="600" height="540" aria-hidden="true"></canvas>
+              <canvas class="empty-art proof-result" id="proof-result" width="600" height="540" aria-hidden="true"></canvas>
+              <input type="range" class="proof-split" id="proof-split" min="0" max="100" value="50" aria-label="灰度原图占比">
+              <span class="proof-divider" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg></span>
+            </div>
+            <figcaption id="proof-caption"><span>灰度原图</span><span>拖动对照</span><span>网点预览</span></figcaption>
+          </figure>
+        </div>
+        <div class="preview-surface" id="preview-surface" hidden>
+          <div class="preview-frame" id="preview-frame">
+            <canvas id="matrix-canvas" aria-label="生成效果"></canvas>
+            <img id="original-image" alt="上传的原图" hidden>
+            <div class="compare-controls" id="compare-controls" hidden>
+              <span class="compare-label original" aria-hidden="true">原图</span>
+              <span class="compare-label effect" aria-hidden="true">效果</span>
+              <input type="range" id="compare-split" min="0" max="100" value="50" aria-label="原图占比" aria-valuetext="50%">
+              <span class="compare-divider" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg></span>
+            </div>
+            <div class="lens-controls" id="lens-controls" hidden>
+              <span class="lens-tip" aria-hidden="true">圈内显示点阵</span>
+              <button type="button" class="lens-handle" id="lens-handle" aria-label="移动点阵透镜" aria-describedby="lens-help"><span aria-hidden="true"></span></button>
+              <span id="lens-help" class="visually-hidden">点击或拖动定位，也可用方向键移动。按回车回到中心。</span>
+            </div>
+          </div>
+          <p class="stage-message" id="stage-message" hidden></p>
+        </div>
+        <div class="drop-overlay" id="drop-overlay" hidden><span>松开即可导入图片</span></div>
+        <input type="file" id="source-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+      </div>
+      <footer class="preview-footer">
+        <span id="image-size">等待导入</span>
+        <span id="grid-size"></span>
+      </footer>
+      <div class="notice" id="notice" role="status" hidden></div>
+    </section>
+
+    <aside class="sidebar" aria-label="点阵工作台">
+      <div class="workflow-tabs" role="tablist" aria-label="编辑步骤" id="workflow-tabs">
+        <button type="button" role="tab" id="tab-effects" aria-controls="panel-effects" aria-selected="true" data-panel="effects"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>选效果</button>
+        <button type="button" role="tab" id="tab-adjust" aria-controls="panel-adjust" aria-selected="false" tabindex="-1" data-panel="adjust"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>调参数</button>
+        <button type="button" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1" data-panel="export"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>导出</button>
+      </div>
+      <div class="settings" id="workflow-content">
+        <section class="workflow-panel effects-panel" id="panel-effects" role="tabpanel" aria-labelledby="tab-effects">
+          <section class="saved-effects" id="saved-effects" aria-labelledby="saved-title" hidden>
+            <div class="saved-heading">
+              <h3 id="saved-title">我的预设</h3>
+              <div class="saved-toolbar">
+                <button class="icon-button" id="rename-saved" type="button" disabled title="重命名选中的预设">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-pencil"/></svg><span class="visually-hidden">重命名选中的预设</span>
+                </button>
+                <button class="icon-button" id="delete-saved" type="button" disabled title="删除选中的预设">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span class="visually-hidden">删除选中的预设</span>
+                </button>
+              </div>
+            </div>
+            <div class="preset-options" id="saved-options"></div>
+          </section>
+          <h3 id="preset-title">效果预设</h3>
+          <div class="preset-options" role="group" aria-labelledby="preset-title" id="preset-options">
+            <button type="button" data-value="halftone" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">黑白网点 <small>点大小表现明暗</small></span></button>
+            <button type="button" data-value="newsprint" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">报纸印刷 <small>点疏密表现明暗</small></span></button>
+            <button type="button" data-value="etch" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">双色描边 <small>提取图像边缘</small></span></button>
+            <button type="button" data-value="color" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">彩色方点 <small>保留原图颜色</small></span></button>
+            <button type="button" data-value="gradientLines" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">渐变条纹 <small>用线条表现明暗</small></span></button>
+            <button type="button" data-value="mosaic" aria-pressed="false"><canvas class="preset-swatch" aria-hidden="true"></canvas><span class="preset-caption">像素马赛克 <small>用相邻色块拼图</small></span></button>
+          </div>
+        </section>
+        <section class="workflow-panel adjust-panel" id="panel-adjust" role="tabpanel" aria-labelledby="tab-adjust" hidden>
+          <section class="adjust-section" id="adjust-mode" aria-labelledby="heading-mode">
+            <div class="adjust-heading-row">
+              <h3 class="adjust-heading" id="heading-mode">生成模式</h3>
+              <button class="link-button" id="reset-adjust" type="button" title="把「调参数」里的所有数值恢复为默认">恢复默认</button>
+            </div>
+            <div class="adjust-fields">
+              <div class="segmented" role="group" aria-label="生成模式" id="mode-options">
+                <button type="button" data-value="outline" aria-pressed="true">轮廓</button>
+                <button type="button" data-value="shade" aria-pressed="false">明暗</button>
+                <button type="button" data-value="dither" aria-pressed="false" title="用点的疏密表现明暗">抖动</button>
+                <button type="button" data-value="edge" aria-pressed="false" title="提取亮度或透明度变化明显的边缘">描边</button>
+              </div>
+              <label class="control select-row" for="criterion" id="criterion-control"><span>判断依据</span>
+                <span class="select-wrap"><select id="criterion"><option value="auto">自动</option><option value="alpha">透明度</option><option value="luminance">亮度</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+              </label>
+              <div class="control range-control" id="threshold-control"><label for="threshold">阈值</label><button class="range-value" id="threshold-value" type="button" data-range="threshold" data-unit="%" title="点击输入数值">50%</button><input id="threshold" type="range" min="1" max="100" value="50"></div>
+              <div class="control range-control" id="contrast-control" hidden><label for="contrast">对比度</label><button class="range-value" id="contrast-value" type="button" data-range="contrast" data-unit="%" title="点击输入数值">100%</button><input id="contrast" type="range" min="50" max="200" value="100"></div>
+              <label class="control toggle-row" for="invert"><span>反相</span><input id="invert" type="checkbox" role="switch"></label>
+            </div>
+          </section>
+          <section class="adjust-section" id="adjust-shape" aria-labelledby="heading-shape">
+            <h3 class="adjust-heading" id="heading-shape">图形与排布</h3>
+            <div class="adjust-fields">
+              <div class="segmented" role="group" aria-label="图形效果" id="pattern-options">
+                <button type="button" data-value="dots" aria-pressed="true">点阵</button>
+                <button type="button" data-value="mosaic" aria-pressed="false">马赛克</button>
+                <button type="button" data-value="stripes" aria-pressed="false">扫描条纹</button>
+              </div>
+              <div class="shape-options" role="group" aria-label="点形" id="shape-options">
+                <button type="button" data-value="circle" aria-label="圆形" title="圆形" aria-pressed="true"><i class="shape circle"></i></button>
+                <button type="button" data-value="cross" aria-label="叉形" title="叉形" aria-pressed="false"><i class="shape cross"></i></button>
+                <button type="button" data-value="star" aria-label="星形" title="星形" aria-pressed="false"><i class="shape star"></i></button>
+                <button type="button" data-value="plus" aria-label="十字" title="十字" aria-pressed="false"><i class="shape plus"></i></button>
+                <button type="button" data-value="square" aria-label="方形" title="方形" aria-pressed="false"><i class="shape square"></i></button>
+                <button type="button" data-value="diamond" aria-label="菱形" title="菱形" aria-pressed="false"><i class="shape diamond"></i></button>
+                <button type="button" data-value="custom" aria-pressed="false" title="导入 PNG 或 SVG 用作点形">
+                  <svg class="icon" id="custom-shape-import-icon" aria-hidden="true"><use href="#icon-upload"/></svg>
+                  <svg class="custom-shape-icon" id="custom-shape-preview" viewBox="-0.5 -0.5 1 1" aria-hidden="true" hidden><path id="custom-shape-path"/></svg>
+                  <span>自定义图形</span>
+                </button>
+                <button class="draw-shape-button" id="draw-shape" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-pencil"/></svg>绘制图形</button>
+              </div>
+              <div class="custom-shape-details" id="custom-shape-details" hidden>
+                <span class="custom-shape-filename" id="custom-shape-name"></span>
+                <button class="button secondary" id="replace-shape" type="button">更换图形</button>
+              </div>
+              <input type="file" id="custom-shape-file" accept="image/png,image/svg+xml,.png,.svg" hidden>
+              <label class="control select-row" for="stripe-direction" id="stripe-direction-control" hidden><span>条纹方向</span>
+                <span class="select-wrap"><select id="stripe-direction"><option value="horizontal">横向</option><option value="vertical">纵向</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+              </label>
+              <div class="segmented" role="group" aria-label="排布方式" id="layout-options">
+                <button type="button" data-value="free" aria-pressed="true">自由间距</button>
+                <button type="button" data-value="fixed" aria-pressed="false">固定网格</button>
+              </div>
+              <div class="grid-inputs" id="grid-inputs" hidden>
+                <label for="columns"><span>列数</span><input id="columns" type="number" min="1" max="4096" step="1" value="64" inputmode="numeric"></label>
+                <label for="rows"><span>行数</span><input id="rows" type="number" min="1" max="4096" step="1" value="32" inputmode="numeric"></label>
+              </div>
+              <div class="control range-control" id="point-size-control"><label for="point-size" id="point-size-label">点大小</label><button class="range-value" id="point-size-value" type="button" data-range="point-size" data-unit=" px" title="点击输入数值">8 px</button><input id="point-size" type="range" min="1" max="128" value="8"></div>
+              <div class="control range-control" id="spacing-control"><label for="spacing" id="spacing-label">点间距</label><button class="range-value" id="spacing-value" type="button" data-range="spacing" data-unit=" px" title="点击输入数值">14 px</button><input id="spacing" type="range" min="2" max="128" value="14"></div>
+            </div>
+          </section>
+          <section class="adjust-section" id="adjust-color" aria-labelledby="heading-color">
+            <h3 class="adjust-heading" id="heading-color">图形颜色</h3>
+            <div class="adjust-fields">
+              <div class="segmented" role="group" aria-label="图形颜色" id="color-options">
+                <button type="button" data-value="mono" aria-pressed="true">单色</button>
+                <button type="button" data-value="duo" aria-pressed="false">双色</button>
+                <button type="button" data-value="source" aria-pressed="false">原图色</button>
+                <button type="button" data-value="gradient" aria-pressed="false">渐变</button>
+              </div>
+              <div class="subsettings" id="mono-colors">
+                <label class="control color-row" for="mono-color"><span>前景色</span><output id="mono-value" for="mono-color">#FFFFFF</output><input id="mono-color" type="color" value="#ffffff"></label>
+              </div>
+              <div class="subsettings" id="duo-colors" hidden>
+                <label class="control color-row" for="dark-color"><span>暗部颜色</span><output id="dark-value" for="dark-color">#A9F16A</output><input id="dark-color" type="color" value="#a9f16a"></label>
+                <label class="control color-row" for="light-color"><span>亮部颜色</span><output id="light-value" for="light-color">#FFFFFF</output><input id="light-color" type="color" value="#ffffff"></label>
+              </div>
+              <div class="subsettings" id="gradient-colors" hidden>
+                <label class="control select-row" for="gradient-type"><span>渐变类型</span>
+                  <span class="select-wrap"><select id="gradient-type"><option value="linear">线性</option><option value="radial">径向</option><option value="angular">放射</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+                </label>
+                <label class="control color-row" for="gradient-start"><span>起始色</span><output id="gradient-start-value" for="gradient-start">#91AAFF</output><input id="gradient-start" type="color" value="#91aaff"></label>
+                <label class="control color-row" for="gradient-end"><span>结束色</span><output id="gradient-end-value" for="gradient-end">#FF916E</output><input id="gradient-end" type="color" value="#ff916e"></label>
+                <div class="control range-control" id="gradient-angle-control" title="0° 向右，90° 向下"><label for="gradient-angle" id="gradient-angle-label">渐变角度</label><button class="range-value" id="gradient-angle-value" type="button" data-range="gradient-angle" data-unit="°" title="点击输入数值">0°</button><input id="gradient-angle" type="range" min="0" max="359" value="0"></div>
+              </div>
+            </div>
+          </section>
+          <section class="adjust-section" id="adjust-background" aria-labelledby="heading-background">
+            <h3 class="adjust-heading" id="heading-background">成品背景</h3>
+            <div class="adjust-fields">
+              <div class="segmented" role="group" aria-label="成品背景" id="background-options">
+                <button type="button" data-value="solid" aria-pressed="true">纯色</button>
+                <button type="button" data-value="transparent" aria-pressed="false">透明</button>
+                <button type="button" data-value="image" aria-pressed="false">图片</button>
+              </div>
+              <label class="control color-row" id="background-color-control" for="background-color"><span>背景颜色</span><output id="background-value" for="background-color">#101217</output><input id="background-color" type="color" value="#101217"></label>
+              <button class="button secondary background-button" id="open-background" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-image"/></svg><span>选择背景图</span></button>
+              <input type="file" id="background-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+            </div>
+          </section>
+          <section class="adjust-section" id="adjust-trail" aria-labelledby="heading-trail">
+            <h3 class="adjust-heading" id="heading-trail">拖影</h3>
+            <div class="adjust-fields">
+              <label class="control toggle-row" for="trail-enabled"><span>启用拖影</span><input id="trail-enabled" type="checkbox" role="switch" aria-controls="trail-controls"></label>
+              <div class="subsettings" id="trail-controls" hidden>
+                <label class="control select-row" for="trail-style"><span>拖影类型</span>
+                  <span class="select-wrap"><select id="trail-style"><option value="light">图案延伸</option><option value="echo">层叠</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+                </label>
+                <label class="control select-row" for="trail-palette" id="trail-palette-control"><span>拖尾配色</span>
+                  <span class="select-wrap"><select id="trail-palette"><option value="source">沿用图形颜色</option><option value="film">冷暖偏色</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+                </label>
+                <div class="control range-control" title="0° 向右，90° 向下"><label for="trail-angle">方向</label><button class="range-value" id="trail-angle-value" type="button" data-range="trail-angle" data-unit="°" title="点击输入数值">18°</button><input id="trail-angle" type="range" min="0" max="359" value="18"></div>
+                <div class="control range-control" title="占画布最长边的比例"><label for="trail-length">长度</label><button class="range-value" id="trail-length-value" type="button" data-range="trail-length" data-unit="%" title="点击输入数值">34%</button><input id="trail-length" type="range" min="1" max="70" value="34"></div>
+                <div class="control range-control" id="trail-spread-control" title="让拖尾边缘更柔和"><label for="trail-spread">扩散</label><button class="range-value" id="trail-spread-value" type="button" data-range="trail-spread" data-unit="%" title="点击输入数值">30%</button><input id="trail-spread" type="range" min="0" max="100" value="30"></div>
+                <div class="control range-control" id="trail-layers-control" hidden><label for="trail-layers">层数</label><button class="range-value" id="trail-layers-value" type="button" data-range="trail-layers" data-unit="" title="点击输入数值">5</button><input id="trail-layers" type="range" min="2" max="12" value="5"></div>
+                <div class="control range-control"><label for="trail-opacity">强度</label><button class="range-value" id="trail-opacity-value" type="button" data-range="trail-opacity" data-unit="%" title="点击输入数值">65%</button><input id="trail-opacity" type="range" min="5" max="100" value="65"></div>
+                <p class="field-note">拖影可随 PNG、SVG、JPG 导出。</p>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section class="workflow-panel export-panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+          <div class="export-heading"><h3>文件格式</h3><span id="output-size">—</span></div>
+          <div class="segmented format-options" role="group" aria-label="导出格式" id="format-options">
+            <button type="button" data-value="png" aria-pressed="true">PNG</button>
+            <button type="button" data-value="svg" aria-pressed="false">SVG</button>
+            <button type="button" data-value="jpg" aria-pressed="false">JPG</button>
+            <button type="button" data-value="csv" aria-pressed="false">CSV</button>
+          </div>
+          <label class="control select-row" for="csv-type" id="csv-options" hidden><span>数据类型</span>
+            <span class="select-wrap"><select id="csv-type"><option value="binary">开关（0 / 1）</option><option value="gray">灰度（0–255）</option><option value="rgb">RGB（十六进制）</option></select><svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg></span>
+          </label>
+          <p class="field-note" id="format-description">适合保留透明背景和清晰边缘。</p>
+          <p class="field-note" id="export-context">导入图片后即可下载。</p>
+        </section>
+      </div>
+      <footer class="workflow-footer">
+        <button class="button secondary" id="save-preset" type="button" hidden>保存为预设</button>
+        <button class="button primary" id="next-panel" type="button">调节参数</button>
+        <button class="button primary download-button" id="download" type="button" disabled hidden><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg><span>下载 PNG</span></button>
+      </footer>
+    </aside>
+  </main>
+  <dialog class="preset-dialog" id="preset-dialog" aria-labelledby="preset-dialog-title">
+    <form id="preset-form">
+      <h2 id="preset-dialog-title">保存当前效果</h2>
+      <label class="control preset-name-label" for="preset-name">预设名称</label>
+      <input id="preset-name" type="text" maxlength="32" required autofocus autocomplete="off">
+      <p class="field-note" id="preset-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel-preset" type="button">取消</button>
+        <button class="button primary" id="confirm-preset" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="preset-dialog" id="delete-preset-dialog" aria-labelledby="delete-preset-title">
+    <form id="delete-preset-form">
+      <h2 id="delete-preset-title">删除预设</h2>
+      <p class="field-note" id="delete-preset-note"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel-delete" type="button">取消</button>
+        <button class="button danger" id="confirm-delete" type="submit">删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="preset-dialog shape-editor" id="shape-editor" aria-labelledby="shape-editor-title">
+    <form id="shape-editor-form">
+      <h2 id="shape-editor-title">绘制点形</h2>
+      <div class="drawing-toolbar">
+        <div class="segmented" id="drawing-tools" role="group" aria-label="绘图工具">
+          <button type="button" data-tool="brush" aria-pressed="true">画笔</button>
+          <button type="button" data-tool="eraser" aria-pressed="false">橡皮擦</button>
+        </div>
+        <label class="control drawing-width" for="drawing-width"><span>笔宽</span><input id="drawing-width" type="number" min="1" max="40" value="10" inputmode="numeric"></label>
+      </div>
+      <div class="drawing-stage">
+        <canvas id="drawing-canvas" width="160" height="160" tabindex="0" aria-label="点形画布" aria-describedby="drawing-help"></canvas>
+        <span class="drawing-cursor" id="drawing-cursor" aria-hidden="true"></span>
+      </div>
+      <p class="field-note" id="drawing-help">拖动绘制。键盘可用方向键移动、空格落笔。</p>
+      <p class="field-note drawing-error" id="drawing-error" role="alert" hidden></p>
+      <div class="drawing-actions">
+        <button class="button secondary" id="drawing-undo" type="button" disabled>撤销</button>
+        <button class="button secondary" id="drawing-clear" type="button" disabled>清空</button>
+        <button class="button secondary" id="drawing-cancel" type="button">取消</button>
+        <button class="button primary" id="drawing-apply" type="submit" disabled>使用图形</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

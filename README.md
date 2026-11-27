@@ -1,0 +1,113 @@
+# 图片转点阵工具
+
+把照片变成点阵、马赛克、条纹风格的离线小工具。纯前端实现（HTML + CSS + Canvas），
+通过 WebView2 内嵌窗口打包成**单文件 Windows 程序**，双击即用，不需要打开浏览器，也不上传任何图片。
+
+当前版本：**1.1.0**
+
+## 功能
+
+- **点阵生成**：轮廓 / 明暗 / 抖动 / 描边四种模式，网点、像素马赛克、扫描条纹三种图形
+- **点形**：圆、方、十字、星、菱形等 6 种内置点形，支持导入 SVG 和内置绘图板自绘
+- **排版**：自由间距 / 固定网格，可调点大小、间距、行列数
+- **配色**：单色、双色、保留原图颜色、渐变；渐变支持线性/径向/角度
+- **背景**：纯色或图片背景
+- **拖尾特效**：回声、光轨等参数化特效
+- **预览**：效果图、原图对比、放大镜三种视图
+- **预设**：6 个内置效果预设；「我的预设」可保存、重命名、删除当前效果，全部存在本机
+- **恢复默认**：一键把「调参数」里的所有数值还原（不影响已载入的图片和自绘点形）
+- **导出**：PNG、SVG、JPG，以及供屏幕/LED 使用的 CSV（开关、灰度、RGB 三种格式）
+
+## 使用
+
+### 打包版（推荐）
+
+双击 `dist\图片转点阵工具.exe`。程序会自己开一个独立窗口，任务栏有独立图标；
+重复双击只会激活已打开的窗口，不会开第二个。
+
+### 源码模式（开发调试）
+
+直接用浏览器打开 `index.html` 即可，无需任何构建步骤。
+
+## 运行要求
+
+| 项目 | 要求 |
+| --- | --- |
+| 系统 | Windows 10 / 11（64 位） |
+| 运行时 | .NET Framework 4.x（系统自带） |
+| 界面引擎 | Microsoft Edge WebView2 Runtime（Win10/11 基本随 Edge 自带；缺失时程序会提示并给出下载地址） |
+
+## 数据与配置
+
+首次启动会把界面资源、WebView2 组件和预设数据写到本机目录：
+
+```
+%LOCALAPPDATA%\DotMatrixTool\
+├─ app\        解包出来的界面页面
+├─ webview\    WebView2 接口组件（按版本存放）
+├─ profile\    WebView2 配置与「我的预设」数据（IndexedDB）
+└─ startup.log 启动日志（排查问题时有用）
+```
+
+如果标准位置不可写，会依次回退到 `%APPDATA%\DotMatrixTool`、exe 同级的 `DotMatrixTool-data`、
+`%TEMP%\DotMatrixTool`。**已经存过预设的目录会被优先沿用**，避免同一台机器出现两套互不相见的数据。
+
+需要固定数据位置时，设置环境变量 `DOTMATRIX_DATA_DIR` 指向目标目录即可（便携模式）。
+
+> 注意：删除 `profile` 目录等于清空「我的预设」。
+
+## 重新打包
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File packaging\Build-Windows.ps1
+```
+
+- 构建脚本会把 CSS、三个 JS、图标、WebView2 组件全部内联进 `dist\图片转点阵工具.exe`；
+- 依赖 `packaging\webview2\` 下的两个组件（`Microsoft.Web.WebView2.Core.dll`、`WebView2Loader.dll`），请勿删除；
+- 产物为单个 exe，无需安装。
+
+### 可选：代码签名
+
+程序默认不签名（未购买证书）。构建脚本支持可选签名参数，签名失败会让构建报错：
+
+```powershell
+# 使用证书指纹（硬件令牌 / 云 HSM 中的证书）
+powershell -File packaging\Build-Windows.ps1 -SignThumbprint <证书指纹>
+
+# 使用 pfx 文件（仅适用于允许导出私钥的老式测试证书）
+powershell -File packaging\Build-Windows.ps1 -SignPfx cert.pfx -SignPassword 密码
+```
+
+签名依赖 Windows SDK 的 `signtool.exe`；同时会带 RFC 3161 时间戳，证书过期后旧版本签名仍然有效。
+
+## 目录结构
+
+```
+点阵工具\
+├─ index.html            界面结构
+├─ styles.css            样式
+├─ app.js                交互、状态、预设、导出
+├─ dot-matrix.js         核心渲染与导出（纯函数库，可单测）
+├─ shape-editor.js       点形绘制器
+├─ packaging\
+│  ├─ Build-Windows.ps1  打包脚本
+│  ├─ WindowsLauncher.cs WebView2 宿主启动器
+│  └─ webview2\          WebView2 SDK 组件（构建依赖）
+├─ tests\                Node 单元测试
+└─ dist\                 打包产物
+```
+
+## 测试
+
+```powershell
+node tests\dot-matrix.test.js
+```
+
+覆盖 `dot-matrix.js` 的 `layoutFor`、`svg`、`csv` 等纯逻辑；界面交互曾用无头浏览器做过端到端验证。
+
+## 已知限制
+
+- 单实例运行；需要同时对比两份结果时请另存导出文件。
+- 导出走系统「另存为」对话框，浏览器源码模式下则由浏览器接管下载。
+- 「我的预设」保存在数据目录的 WebView2 profile 里，换机器或换数据目录不会自动同步。
+- 未做代码签名，从网络下载后首次运行可能遇到 SmartScreen 提示（「更多信息」→「仍要运行」）。

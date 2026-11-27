@@ -1,0 +1,385 @@
+<div id="dot-matrix-directions" class="viz-carousel" aria-label="点阵工具的四种视觉方向" data-previous-label="上一个方向" data-next-label="下一个方向">
+  <section data-variant="影像工作台" aria-label="影像工作台" class="demo-direction">
+    <div class="demo-window studio" data-demo aria-label="影像工作台界面">
+      <header class="demo-top">
+        <strong class="demo-name"><span class="mark" aria-hidden="true"></span>图片转点阵</strong>
+        <div class="demo-views" aria-label="预览方式"><button type="button" data-view="original" aria-pressed="false">原图</button><button type="button" data-view="effect" aria-pressed="true">效果</button></div>
+        <span class="demo-export" aria-hidden="true">导出 PNG</span>
+      </header>
+      <div class="demo-body">
+        <div class="studio-stage">
+          <figure class="art-plane">
+            <canvas width="600" height="400" role="img" aria-label="黑白网点表现的带状雕塑"></canvas>
+            <figcaption>曲面习作.png <span>1,600 × 1,066</span></figcaption>
+          </figure>
+          <div class="studio-strip" aria-label="生成模式">
+            <button type="button" data-mode="dots" aria-pressed="true"><i class="mini mini-dots" aria-hidden="true"></i>网点</button>
+            <button type="button" data-mode="stripes" aria-pressed="false"><i class="mini mini-lines" aria-hidden="true"></i>条纹</button>
+            <button type="button" data-mode="mosaic" aria-pressed="false"><i class="mini mini-square" aria-hidden="true"></i>马赛克</button>
+          </div>
+        </div>
+        <aside class="studio-tools">
+          <h3>点阵参数</h3>
+          <label class="demo-field"><span>点距 <output data-value>8 px</output></span><input type="range" min="4" max="14" value="8" data-pitch aria-label="点距"></label>
+          <div class="demo-static"><span>点形</span><b><i class="solid-dot" aria-hidden="true"></i>圆形</b></div>
+          <div class="demo-static"><span>图形颜色</span><b><i class="color-chip" aria-hidden="true"></i>暖白</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section data-variant="印刷制版室" aria-label="印刷制版室" class="demo-direction" hidden>
+    <div class="demo-window press" data-demo aria-label="印刷制版室界面">
+      <header class="demo-top">
+        <strong class="demo-name"><span class="mark" aria-hidden="true"></span>图片转点阵</strong>
+        <span class="press-file">曲面习作.png</span>
+        <span class="demo-export" aria-hidden="true">导出 PNG</span>
+      </header>
+      <div class="demo-body">
+        <aside class="press-tools">
+          <h3>网版</h3>
+          <div class="press-modes" aria-label="生成模式">
+            <button type="button" data-mode="dots" aria-pressed="true">圆点</button>
+            <button type="button" data-mode="stripes" aria-pressed="false">线版</button>
+            <button type="button" data-mode="mosaic" aria-pressed="false">方点</button>
+          </div>
+          <label class="demo-field"><span>点距 <output data-value>7 px</output></span><input type="range" min="4" max="14" value="7" data-pitch aria-label="点距"></label>
+          <div class="demo-static"><span>油墨</span><b><i class="color-chip" aria-hidden="true"></i>墨黑</b></div>
+        </aside>
+        <div class="press-stage">
+          <figure class="press-sheet">
+            <figcaption>网点试印 <span>1,600 × 1,066</span></figcaption>
+            <canvas width="600" height="400" role="img" aria-label="纸面上的黑墨点阵"></canvas>
+          </figure>
+          <div class="demo-views" aria-label="预览方式"><button type="button" data-view="original" aria-pressed="false">原图</button><button type="button" data-view="effect" aria-pressed="true">试印</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-variant="仪器面板" aria-label="仪器面板" class="demo-direction" hidden>
+    <div class="demo-window instrument" data-demo aria-label="仪器面板界面">
+      <header class="demo-top">
+        <strong class="demo-name"><span class="mark" aria-hidden="true"></span>图片转点阵</strong>
+        <span class="instrument-file">曲面习作.png</span>
+        <span class="demo-export" aria-hidden="true">导出 PNG</span>
+      </header>
+      <div class="demo-body">
+        <figure class="instrument-screen">
+          <canvas width="600" height="400" role="img" aria-label="琥珀色像素屏上的点阵图案"></canvas>
+          <figcaption><span><i aria-hidden="true"></i>预览</span><span>1,600 × 1,066</span></figcaption>
+        </figure>
+        <div class="instrument-console">
+          <div class="demo-views" aria-label="预览方式"><button type="button" data-view="original" aria-pressed="false">原图</button><button type="button" data-view="effect" aria-pressed="true">效果</button></div>
+          <label class="demo-field"><span>点距 <output data-value>9 px</output></span><input type="range" min="4" max="14" value="9" data-pitch aria-label="点距"></label>
+          <div class="instrument-keys" aria-label="生成模式">
+            <button type="button" data-mode="dots" aria-pressed="true">点阵</button>
+            <button type="button" data-mode="stripes" aria-pressed="false">条纹</button>
+            <button type="button" data-mode="mosaic" aria-pressed="false">马赛克</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-variant="图形创作台" aria-label="图形创作台" class="demo-direction" hidden>
+    <div class="demo-window graphic" data-demo aria-label="图形创作台界面">
+      <header class="demo-top">
+        <strong class="demo-name"><span class="mark" aria-hidden="true"></span>图片转点阵</strong>
+        <div class="demo-views" aria-label="预览方式"><button type="button" data-view="original" aria-pressed="false">原图</button><button type="button" data-view="effect" aria-pressed="true">效果</button></div>
+        <span class="demo-export" aria-hidden="true">导出 PNG</span>
+      </header>
+      <div class="demo-body">
+        <figure class="graphic-stage">
+          <canvas width="600" height="400" role="img" aria-label="朱橙色点阵表现的带状雕塑"></canvas>
+          <figcaption>曲面习作.png <span>1,600 × 1,066</span></figcaption>
+        </figure>
+        <div class="graphic-dock">
+          <div class="graphic-modes" aria-label="生成模式">
+            <button type="button" data-mode="dots" aria-pressed="true"><i class="mini mini-dots" aria-hidden="true"></i>网点</button>
+            <button type="button" data-mode="stripes" aria-pressed="false"><i class="mini mini-lines" aria-hidden="true"></i>条纹</button>
+            <button type="button" data-mode="mosaic" aria-pressed="false"><i class="mini mini-square" aria-hidden="true"></i>马赛克</button>
+          </div>
+          <label class="demo-field"><span>点距 <output data-value>8 px</output></span><input type="range" min="4" max="14" value="8" data-pitch aria-label="点距"></label>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+#dot-matrix-directions .demo-window {
+  --border: #45474c;
+  --ink: #eeeadf;
+  --art-ink: #eee7da;
+  --surface: #282a2d;
+  --secondary: #b1b5bd;
+  --accent: #d5dce5;
+  --focus: #b7cde8;
+  --on-accent: #282a2d;
+  display: grid;
+  grid-template-rows: 49px minmax(0,1fr);
+  height: 432px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font: 13px/1.35 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  text-align: start;
+}
+#dot-matrix-directions .demo-window *, #dot-matrix-directions .demo-window *::before { box-sizing: border-box; }
+#dot-matrix-directions .demo-window figure, #dot-matrix-directions .demo-window h3 { margin: 0; }
+#dot-matrix-directions .demo-window h3 { font-size: 14px; line-height: 1.3; font-weight: 690; }
+#dot-matrix-directions .demo-window canvas { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+#dot-matrix-directions .demo-window button { min-width: 0; padding: 5px 8px; border: 1px solid transparent; border-radius: 4px; color: inherit; background: transparent; font: inherit; white-space: nowrap; }
+#dot-matrix-directions .demo-window button:hover { border-color: var(--border); }
+#dot-matrix-directions .demo-window button:focus-visible,
+#dot-matrix-directions .demo-window input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+#dot-matrix-directions .demo-window button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+#dot-matrix-directions .demo-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--border); }
+#dot-matrix-directions .demo-name { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 730; white-space: nowrap; }
+#dot-matrix-directions .mark { width: 19px; height: 19px; border-radius: 4px; color: var(--accent); background: radial-gradient(circle, currentColor 1.1px, transparent 1.45px) 0 0/5px 5px; background-clip: content-box; padding: 2px; border: 1px solid currentColor; }
+#dot-matrix-directions .demo-export { padding: 6px 9px; border-radius: 4px; color: var(--on-accent); background: var(--accent); font-size: 12px; font-weight: 660; white-space: nowrap; }
+#dot-matrix-directions .demo-views { display: flex; gap: 2px; }
+#dot-matrix-directions .demo-field { display: grid; gap: 10px; min-width: 0; }
+#dot-matrix-directions .demo-field span, #dot-matrix-directions .demo-static { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+#dot-matrix-directions .demo-field output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#dot-matrix-directions .demo-field input { width: 100%; margin: 0; accent-color: var(--focus); }
+#dot-matrix-directions .demo-static b { display: flex; gap: 5px; align-items: center; font-weight: 600; white-space: nowrap; }
+#dot-matrix-directions .solid-dot, #dot-matrix-directions .color-chip { display: inline-block; width: 9px; height: 9px; background: var(--art-ink); }
+#dot-matrix-directions .solid-dot { border-radius: 50%; }
+#dot-matrix-directions .color-chip { border-radius: 2px; }
+#dot-matrix-directions .mini { display: inline-block; width: 22px; height: 13px; color: inherit; }
+#dot-matrix-directions .mini-dots { background: radial-gradient(circle, currentColor 1px, transparent 1.35px) 0 0/5px 5px; }
+#dot-matrix-directions .mini-lines { background: repeating-linear-gradient(currentColor 0 1px,transparent 1px 4px); }
+#dot-matrix-directions .mini-square { background: conic-gradient(currentColor 0 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%) 0 0/8px 8px; }
+#dot-matrix-directions .demo-body { display: grid; min-width: 0; min-height: 0; }
+
+#dot-matrix-directions .studio { --preview: #1e2023; }
+#dot-matrix-directions .studio .demo-body { grid-template-columns: minmax(0,1fr) minmax(142px,27%); grid-template-rows: minmax(0,1fr); }
+#dot-matrix-directions .studio-stage { display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0; min-height: 0; background: #33363a; }
+#dot-matrix-directions .studio figure.art-plane { display: grid; grid-template-rows: minmax(0,1fr) auto; min-height: 0; min-width: 0; margin: 13px clamp(8px,1.6vw,18px) 0; background: var(--preview); }
+#dot-matrix-directions .art-plane figcaption { display: flex; justify-content: space-between; gap: 6px; padding: 6px 9px; border-top: 1px solid var(--border); color: var(--secondary); font-size: 11px; }
+#dot-matrix-directions .studio-strip { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 6px; }
+#dot-matrix-directions .studio-strip button, #dot-matrix-directions .graphic-modes button { display: inline-flex; align-items: center; gap: 6px; }
+#dot-matrix-directions .studio-tools { display: grid; align-content: start; gap: 15px; min-width: 0; padding: 16px 12px; border-left: 1px solid var(--border); }
+#dot-matrix-directions .studio-tools .demo-static { padding-top: 9px; border-top: 1px solid var(--border); color: var(--secondary); }
+
+#dot-matrix-directions .press {
+  --border: #b8ad97;
+  --ink: #352b22;
+  --art-ink: #35261d;
+  --surface: #ede5d5;
+  --secondary: #635849;
+  --accent: #8f3937;
+  --focus: #9b3935;
+  --on-accent: #fff9eb;
+  border-radius: 3px;
+}
+#dot-matrix-directions .press .demo-name, #dot-matrix-directions .press h3, #dot-matrix-directions .press-sheet figcaption { font-family: Georgia,"Songti SC",SimSun,serif; }
+#dot-matrix-directions .press .demo-top { background: #f4ecdd; }
+#dot-matrix-directions .press-file, #dot-matrix-directions .instrument-file { color: var(--secondary); font-size: 12px; }
+#dot-matrix-directions .press .demo-body { grid-template-columns: minmax(128px,24%) minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+#dot-matrix-directions .press-tools { display: grid; align-content: start; gap: 15px; padding: 15px 12px; border-right: 1px solid var(--border); }
+#dot-matrix-directions .press-modes { display: grid; gap: 2px; }
+#dot-matrix-directions .press-modes button { border-radius: 2px; text-align: left; }
+#dot-matrix-directions .press-stage { display: grid; grid-template-rows: minmax(0,1fr) auto; justify-items: center; min-width: 0; min-height: 0; padding: 15px 14px 9px; background: #d5c8af; }
+#dot-matrix-directions .press-sheet { display: grid; grid-template-rows: auto minmax(0,1fr); width: min(94%, 506px); min-width: 0; min-height: 0; padding: 13px; background: #fcf4e3; box-shadow: 0 4px 7px #43341d30; }
+#dot-matrix-directions .press-sheet figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; padding-bottom: 7px; border-bottom: 1px solid #b99f82; font-weight: 720; }
+#dot-matrix-directions .press-sheet figcaption span { color: var(--secondary); font: 11px "Segoe UI", sans-serif; }
+#dot-matrix-directions .press-stage .demo-views { margin-top: 8px; }
+
+#dot-matrix-directions .instrument {
+  --border: #898c8c;
+  --ink: #232729;
+  --art-ink: #ffc06d;
+  --surface: #b9bcbb;
+  --secondary: #3d4649;
+  --accent: #34393b;
+  --focus: #60482b;
+  --on-accent: #fff1dc;
+  border-radius: 8px;
+}
+#dot-matrix-directions .instrument .demo-top { background: #ced1cf; }
+#dot-matrix-directions .instrument .demo-body { grid-template-columns: minmax(0,1fr) minmax(140px,28%); gap: 13px; padding: 14px; }
+#dot-matrix-directions .instrument-screen { display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0; min-height: 0; padding: 8px; border: 5px solid #323739; border-radius: 10px; background: #161a19; }
+#dot-matrix-directions .instrument-screen figcaption { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 5px 3px 0; border-top: 1px solid #75533b; color: #f4c48b; font-size: 11px; font-family: Consolas,"Microsoft YaHei",monospace; }
+#dot-matrix-directions .instrument-screen figcaption i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #ffc06d; }
+#dot-matrix-directions .instrument-console { display: grid; min-width: 0; align-content: start; gap: 11px; }
+#dot-matrix-directions .instrument-console .demo-field { padding: 10px; border: 1px solid #747876; border-radius: 4px; background: #a7abaa; }
+#dot-matrix-directions .instrument-console .demo-field span { align-items: baseline; }
+#dot-matrix-directions .instrument-console output { color: #ffe3b9; background: #252829; padding: 3px 6px; border-radius: 2px; font: 16px Consolas,monospace; }
+#dot-matrix-directions .instrument-keys { display: grid; gap: 5px; }
+#dot-matrix-directions .instrument-keys button { background: #d8dad7; border-color: #7d8180; border-bottom-width: 2px; }
+
+#dot-matrix-directions .graphic {
+  --border: #51445c;
+  --ink: #f8eae6;
+  --art-ink: #c84027;
+  --surface: #312637;
+  --secondary: #dbc7d6;
+  --accent: #e1d0fa;
+  --focus: #e1d0fa;
+  --on-accent: #38234a;
+  border-radius: 14px;
+}
+#dot-matrix-directions .graphic .demo-body { grid-template-rows: minmax(0,1fr) auto; gap: 10px; padding: 12px; }
+#dot-matrix-directions .graphic-stage { display: grid; grid-template-rows: minmax(0,1fr) auto; min-height: 0; padding: 5px 10px 7px; border-radius: 8px; background: #f5dfcc; }
+#dot-matrix-directions .graphic-stage figcaption { display: flex; justify-content: space-between; gap: 7px; color: #6f392f; padding-inline: 3px; font-size: 11px; }
+#dot-matrix-directions .graphic-dock { display: grid; grid-template-columns: minmax(0,1fr) minmax(96px,25%); align-items: center; gap: 9px; }
+#dot-matrix-directions .graphic-modes { display: flex; gap: 6px; min-width: 0; }
+#dot-matrix-directions .graphic-modes button { min-height: 35px; border-color: #5e506b; border-radius: 15px; padding-inline: 10px; }
+#dot-matrix-directions .graphic-modes button:last-child { background: #58445c; }
+#dot-matrix-directions .graphic-modes button:last-child[aria-pressed="true"] { background: var(--accent); }
+#dot-matrix-directions .graphic-dock .demo-field { gap: 4px; }
+
+@media (max-width: 550px) {
+  #dot-matrix-directions .demo-window { height: 466px; }
+  #dot-matrix-directions .studio .demo-body,
+  #dot-matrix-directions .instrument .demo-body { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; }
+  #dot-matrix-directions .studio-tools { gap: 7px; grid-template-columns: 1fr 1fr; padding-block: 9px; border-top: 1px solid var(--border); border-left: 0; }
+  #dot-matrix-directions .studio-tools h3 { align-self: center; }
+  #dot-matrix-directions .studio-tools .demo-static { padding-top: 5px; }
+  #dot-matrix-directions .studio-strip { padding-block: 5px; }
+  #dot-matrix-directions .press .demo-body { grid-template-columns: minmax(98px,30%) minmax(0,1fr); }
+  #dot-matrix-directions .press-tools { padding-inline: 8px; }
+  #dot-matrix-directions .press-stage { padding-inline: 7px; }
+  #dot-matrix-directions .press-sheet { width: 100%; padding: 8px; }
+  #dot-matrix-directions .press-sheet figcaption span, #dot-matrix-directions .press-file, #dot-matrix-directions .instrument-file { display: none; }
+  #dot-matrix-directions .instrument-console { grid-template-columns: auto minmax(0,1fr); gap: 6px; }
+  #dot-matrix-directions .instrument-console .demo-field { padding: 5px; gap: 5px; }
+  #dot-matrix-directions .instrument-console .demo-views { align-self: center; }
+  #dot-matrix-directions .instrument-keys { grid-template-columns: repeat(3,minmax(0,1fr)); grid-column: 1 / -1; }
+  #dot-matrix-directions .graphic-modes .mini { display: none; }
+  #dot-matrix-directions .graphic-modes { gap: 3px; }
+  #dot-matrix-directions .graphic-modes button { padding-inline: 5px; }
+  #dot-matrix-directions .graphic-dock { gap: 6px; }
+  #dot-matrix-directions .demo-top { gap: 4px; padding-inline: 7px; }
+}
+@media (pointer: coarse) {
+  #dot-matrix-directions .demo-window button { min-height: 38px; }
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("dot-matrix-directions");
+  const source = document.createElement("canvas");
+  source.width = 600;
+  source.height = 400;
+  const context = source.getContext("2d", { willReadFrequently: true });
+  const tau = 2 * Math.PI;
+  const segments = 144;
+  const crossSections = 24;
+  const radius = 1.37;
+
+  // Sweep a folded ribbon around an open ring and light its cross section.
+  function vertex(u, across) {
+    const twist = u * 1.55 + 0.48;
+    const spread = across * (0.62 + 0.1 * Math.cos(2 * u));
+    const r = radius + spread * Math.cos(twist) + 0.1 * Math.cos(3 * u);
+    const x = r * Math.cos(u);
+    const y = r * Math.sin(u);
+    const z = spread * Math.sin(twist) + 0.18 * Math.sin(2 * u);
+    return {
+      x: 302 + 125 * (x * 0.94 + (y * 0.74 - z * 0.67) * 0.34),
+      y: 203 + 125 * (-x * 0.34 + (y * 0.74 - z * 0.67) * 0.94),
+      depth: y * 0.67 + z * 0.74,
+    };
+  }
+  const mesh = Array.from({ length: segments + 1 }, (_, ring) => {
+    const u = -1.06 + ring / segments * (tau - 0.61);
+    return Array.from({ length: crossSections + 1 }, (_, side) => vertex(u, side / crossSections * 2 - 1));
+  });
+  const faces = [];
+  for (let ring = 0; ring < segments; ring += 1) {
+    const u = -1.06 + (ring + 0.5) / segments * (tau - 0.61);
+    for (let side = 0; side < crossSections; side += 1) {
+      const points = [mesh[ring][side], mesh[ring + 1][side], mesh[ring + 1][side + 1], mesh[ring][side + 1]];
+      const depth = points.reduce((sum, point) => sum + point.depth, 0) / points.length;
+      const across = (side + 0.5) / crossSections;
+      const light = Math.abs(Math.sin(u * 1.53 - 1.45 + across * 1.65));
+      const sheen = Math.sin(Math.PI * across) ** 5 * 38;
+      const tone = Math.round(53 + 152 * light + sheen + (side % 3 === 0 ? 9 : 0));
+      faces.push({ points, depth, tone });
+    }
+  }
+  faces.sort((a, b) => a.depth - b.depth);
+  context.lineWidth = 1;
+  for (const { points, tone } of faces) {
+    context.beginPath();
+    context.moveTo(points[0].x, points[0].y);
+    for (const point of points.slice(1)) context.lineTo(point.x, point.y);
+    context.closePath();
+    context.fillStyle = context.strokeStyle = "rgb(" + tone + "," + tone + "," + tone + ")";
+    context.fill();
+    context.stroke();
+  }
+  const { data } = context.getImageData(0, 0, source.width, source.height);
+
+  for (const demo of root.querySelectorAll("[data-demo]")) {
+    const canvas = demo.querySelector("canvas");
+    const ink = canvas.getContext("2d");
+    const field = demo.querySelector("[data-pitch]");
+    const value = demo.querySelector("[data-value]");
+    const modeButtons = [...demo.querySelectorAll("[data-mode]")];
+    const viewButtons = [...demo.querySelectorAll("[data-view]")];
+    const state = { mode: "dots", view: "effect", pitch: Number(field.value) };
+
+    function draw() {
+      field.value = state.pitch;
+      value.textContent = state.pitch + " px";
+      ink.clearRect(0, 0, canvas.width, canvas.height);
+      if (state.view === "original") {
+        ink.drawImage(source, 0, 0);
+        return;
+      }
+      ink.fillStyle = getComputedStyle(demo).getPropertyValue("--art-ink").trim();
+      const pitch = state.pitch;
+      for (let y = Math.floor(pitch / 2); y < canvas.height; y += pitch) {
+        for (let x = Math.floor(pitch / 2); x < canvas.width; x += pitch) {
+          const index = (y * canvas.width + x) * 4;
+          const opacity = data[index + 3] / 255;
+          if (!opacity) continue;
+          const strength = (0.07 + 0.93 * data[index] / 255) * opacity;
+          const size = Math.sqrt(strength) * pitch * 0.9;
+          if (state.mode === "stripes") {
+            ink.fillRect(x - pitch / 2, y - size / 4, pitch, size / 2);
+          } else if (state.mode === "mosaic") {
+            ink.globalAlpha = strength;
+            ink.fillRect(x - pitch / 2, y - pitch / 2, pitch, pitch);
+          } else {
+            ink.beginPath();
+            ink.arc(x, y, size / 2, 0, tau);
+            ink.fill();
+          }
+        }
+      }
+      ink.globalAlpha = 1;
+    }
+
+    field.addEventListener("input", () => {
+      state.pitch = Number(field.value);
+      draw();
+    });
+    for (const [kind, buttons] of [["mode", modeButtons], ["view", viewButtons]]) {
+      for (const button of buttons) button.addEventListener("click", () => {
+        state[kind] = button.dataset[kind];
+        if (kind === "mode") {
+          state.view = "effect";
+          for (const view of viewButtons) view.setAttribute("aria-pressed", String(view.dataset.view === state.view));
+        }
+        for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
+        draw();
+      });
+    }
+    draw();
+
+    if (globalThis.Tweak) {
+      const controls = new Tweak({ container: demo, onChange: draw });
+      controls.addSlider(state, "pitch", { label: "点距", min: 4, max: 14, step: 1, unit: "px" });
+    }
+  }
+})();
+</script>

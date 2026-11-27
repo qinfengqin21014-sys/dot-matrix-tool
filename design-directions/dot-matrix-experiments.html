@@ -1,0 +1,357 @@
+<div id="dot-matrix-experiments" class="viz-carousel" aria-label="点阵工具交互实验" data-previous-label="上一个方向" data-next-label="下一个方向">
+  <section class="experiments-variant" data-variant="点阵透镜" aria-label="点阵透镜界面">
+    <div class="experiment-app optical">
+      <header class="experiment-title">
+        <h2><span class="lens-mark" aria-hidden="true"></span>点阵透镜</h2>
+        <span>折面习作.png</span>
+      </header>
+      <div class="optical-body">
+        <figure class="optical-stage">
+          <div class="optical-image">
+            <canvas width="720" height="380" data-lens-stage role="img" aria-label="原图中有一处可移动的圆形点阵预览，其他位置保留原图"></canvas>
+            <div class="optical-axis" aria-hidden="true"></div>
+          </div>
+          <figcaption><span>在图上拖动透镜</span><span>原图 <i aria-hidden="true"></i> 圆内为点阵</span></figcaption>
+        </figure>
+        <aside class="optical-controls" aria-label="透镜与点阵参数">
+          <div class="optical-readout"><span>点距</span><output data-lens-value>8</output><span>px</span></div>
+          <input type="range" min="4" max="17" value="8" data-lens-pitch aria-label="点距">
+          <label class="optical-field">透镜位置 <input type="range" min="15" max="85" value="56" data-lens-position aria-label="透镜横向位置"></label>
+          <div class="optical-views" role="group" aria-label="预览方式">
+            <button type="button" data-optical-view="lens" aria-pressed="true">透镜</button>
+            <button type="button" data-optical-view="full" aria-pressed="false">完整效果</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="experiments-variant" data-variant="密度试片" aria-label="密度试片界面" hidden>
+    <div class="experiment-app contact">
+      <header class="experiment-title">
+        <h2><span class="contact-mark" aria-hidden="true"></span>密度试片</h2>
+        <span>折面习作.png</span>
+      </header>
+      <div class="contact-view">
+        <div class="contact-reading">
+          <span>当前点距</span>
+          <output data-contact-reading>9<span> px</span></output>
+          <small>下方为局部放大</small>
+        </div>
+        <figure class="contact-print">
+          <canvas width="720" height="380" data-contact-preview role="img" aria-label="按选中的点距生成的完整点阵预览"></canvas>
+        </figure>
+      </div>
+      <div class="contact-deck" role="group" aria-label="比较并选择点距">
+        <button type="button" data-contact-pitch="5" aria-pressed="false">
+          <canvas width="252" height="126" aria-hidden="true"></canvas>
+          <span><b>5</b> px</span>
+        </button>
+        <button type="button" data-contact-pitch="9" aria-pressed="true">
+          <canvas width="252" height="126" aria-hidden="true"></canvas>
+          <span><b>9</b> px</span>
+        </button>
+        <button type="button" data-contact-pitch="14" aria-pressed="false">
+          <canvas width="252" height="126" aria-hidden="true"></canvas>
+          <span><b>14</b> px</span>
+        </button>
+        <button type="button" data-contact-pitch="22" aria-pressed="false">
+          <canvas width="252" height="126" aria-hidden="true"></canvas>
+          <span><b>22</b> px</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+#dot-matrix-experiments .experiment-app {
+  height: 455px;
+  display: grid;
+  grid-template-rows: 52px minmax(0,1fr);
+  overflow: hidden;
+  font: 13px/1.45 "Segoe UI Variable Text","Microsoft YaHei","PingFang SC",sans-serif;
+  text-align: start;
+}
+#dot-matrix-experiments *, #dot-matrix-experiments *::before, #dot-matrix-experiments *::after { box-sizing:border-box; }
+#dot-matrix-experiments figure, #dot-matrix-experiments h2 { margin:0; }
+#dot-matrix-experiments canvas { display:block; width:100%; min-width:0; min-height:0; }
+#dot-matrix-experiments button, #dot-matrix-experiments input { font:inherit; }
+#dot-matrix-experiments button:focus-visible, #dot-matrix-experiments input:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+#dot-matrix-experiments .experiment-title { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 16px; border-bottom:1px solid var(--line); }
+#dot-matrix-experiments .experiment-title h2 { display:flex; align-items:center; gap:9px; font-size:16px; font-weight:680; white-space:nowrap; }
+#dot-matrix-experiments .experiment-title > span { color:var(--soft); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+#dot-matrix-experiments .optical {
+  --line:#485462; --soft:#c3cdd4; --focus:#ffd791; --accent:#f4bb64;
+  color:#edf1ef; background:#202830; border:1px solid #47525c; border-radius:10px;
+}
+#dot-matrix-experiments .lens-mark { display:inline-block; width:19px; height:19px; border:1px solid #efc582; border-radius:50%; background:radial-gradient(circle,#efc582 1px,transparent 1.35px) 0 0 / 5px 5px; box-shadow:inset 0 0 0 3px #202830; }
+#dot-matrix-experiments .optical-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(145px,22%); min-height:0; }
+#dot-matrix-experiments .optical-stage { display:grid; grid-template-rows:minmax(0,1fr) auto; min-width:0; min-height:0; padding:16px 13px 0; }
+#dot-matrix-experiments .optical-image { position:relative; display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); min-width:0; min-height:0; background:#161d23; border:1px solid #465561; }
+#dot-matrix-experiments .optical-image canvas { height:100%; object-fit:contain; touch-action:none; cursor:crosshair; }
+#dot-matrix-experiments .optical-axis { position:absolute; inset:7px; pointer-events:none; color:#9aabbc; background:
+  linear-gradient(currentColor,currentColor) top left/9px 1px,
+  linear-gradient(currentColor,currentColor) top left/1px 9px,
+  linear-gradient(currentColor,currentColor) bottom right/9px 1px,
+  linear-gradient(currentColor,currentColor) bottom right/1px 9px;
+  background-repeat:no-repeat;
+}
+#dot-matrix-experiments .optical-stage figcaption { display:flex; justify-content:space-between; gap:8px; padding:10px 2px 12px; color:var(--soft); font-size:11px; }
+#dot-matrix-experiments .optical-stage figcaption i { display:inline-block; background:var(--accent); width:5px; height:5px; border-radius:50%; margin-inline:5px; vertical-align:1px; }
+#dot-matrix-experiments .optical-controls { display:grid; align-content:start; gap:13px; min-width:0; padding:18px 13px; border-left:1px solid var(--line); background:#27323a; }
+#dot-matrix-experiments .optical-readout { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px; color:#ecf1f2; }
+#dot-matrix-experiments .optical-readout > span:first-child { flex-basis:100%; color:var(--soft); }
+#dot-matrix-experiments .optical-readout output { color:#ffd791; font:650 35px/1.15 "Aptos","Segoe UI",sans-serif; font-variant-numeric:tabular-nums; }
+#dot-matrix-experiments .optical-readout > span:last-child { color:#e0c6a3; }
+#dot-matrix-experiments .optical-field { display:grid; gap:8px; margin-top:9px; color:var(--soft); }
+#dot-matrix-experiments .optical input { width:100%; min-width:0; margin:0; accent-color:#f4bb64; }
+#dot-matrix-experiments .optical-views { display:grid; gap:6px; margin-top:4px; }
+#dot-matrix-experiments .optical-views button { min-height:31px; padding:4px 6px; border:1px solid #6b7a85; border-radius:4px; color:#dce5e9; background:#263139; white-space:nowrap; }
+#dot-matrix-experiments .optical-views button:hover { border-color:#d6b780; }
+#dot-matrix-experiments .optical-views button[aria-pressed="true"] { color:#1b242a; border-color:#efc582; background:#efc582; font-weight:670; }
+
+#dot-matrix-experiments .contact {
+  --line:#b4c4bf; --soft:#405752; --focus:#a43829;
+  grid-template-rows:52px minmax(0,1fr) auto;
+  color:#192e2d; background:#e5ece7; border:1px solid #9cb1ac; border-radius:7px;
+}
+#dot-matrix-experiments .contact-mark { display:inline-block; width:19px; height:19px; border:1px solid #a83f32; background:radial-gradient(circle,#a83f32 1.1px,transparent 1.4px) center / 6px 6px; border-radius:3px; }
+#dot-matrix-experiments .contact-view { position:relative; display:grid; grid-template-columns:minmax(90px,18%) minmax(0,1fr); gap:12px; min-width:0; min-height:0; padding:12px 14px 7px; }
+#dot-matrix-experiments .contact-reading { display:grid; align-content:end; min-width:0; gap:5px; padding:0 0 6px 4px; color:#405752; }
+#dot-matrix-experiments .contact-reading output { color:#a43829; font:760 52px/.85 "Segoe UI",sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#dot-matrix-experiments .contact-reading output span { font-size:14px; font-weight:500; }
+#dot-matrix-experiments .contact-reading small { margin-top:2px; font-size:11px; }
+#dot-matrix-experiments .contact-print { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); min-width:0; min-height:0; border:1px solid #b4c4bf; background:#faf8ed; }
+#dot-matrix-experiments .contact-print canvas { height:100%; object-fit:contain; }
+#dot-matrix-experiments .contact-deck { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; min-width:0; padding:8px 14px 13px; }
+#dot-matrix-experiments .contact-deck button { display:grid; gap:4px; min-width:0; padding:4px; border:1px solid #a7b8b2; border-radius:3px; background:#f3f5ec; color:#233d3b; text-align:left; }
+#dot-matrix-experiments .contact-deck button:hover { border-color:#a43829; }
+#dot-matrix-experiments .contact-deck button[aria-pressed="true"] { border-color:#a43829; box-shadow:inset 0 0 0 1px #a43829; color:#9a3326; }
+#dot-matrix-experiments .contact-deck canvas { height:65px; object-fit:cover; background:#f9f7ec; }
+#dot-matrix-experiments .contact-deck button span { padding-inline:4px; white-space:nowrap; }
+#dot-matrix-experiments .contact-deck button b { font-size:16px; font-variant-numeric:tabular-nums; }
+
+@media (max-width:540px) {
+  #dot-matrix-experiments .experiment-app { height:445px; }
+  #dot-matrix-experiments .optical-body { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
+  #dot-matrix-experiments .optical-stage { padding:9px 8px 0; }
+  #dot-matrix-experiments .optical-stage figcaption { padding-block:7px; }
+  #dot-matrix-experiments .optical-controls { grid-template-columns:minmax(40px,auto) minmax(0,1fr) minmax(0,1fr); align-items:center; gap:8px; padding:8px; border-left:0; border-top:1px solid var(--line); }
+  #dot-matrix-experiments .optical-readout output { font-size:22px; }
+  #dot-matrix-experiments .optical-readout > span:first-child { font-size:11px; }
+  #dot-matrix-experiments .optical-field { margin:0; gap:4px; font-size:11px; }
+  #dot-matrix-experiments .optical-views { grid-column:1 / -1; grid-template-columns:1fr 1fr; margin:0; gap:5px; }
+  #dot-matrix-experiments .contact-view { grid-template-columns:minmax(64px,19%) minmax(0,1fr); gap:6px; padding:8px; }
+  #dot-matrix-experiments .contact-reading output { font-size:37px; }
+  #dot-matrix-experiments .contact-deck { gap:5px; padding:5px 8px 10px; }
+  #dot-matrix-experiments .contact-deck canvas { height:52px; }
+}
+@media (pointer:coarse) {
+  #dot-matrix-experiments .optical-views button { min-height:44px; }
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("dot-matrix-experiments");
+  const width = 720;
+  const height = 380;
+  const turn = 2 * Math.PI;
+
+  function canvas() {
+    const surface = document.createElement("canvas");
+    surface.width = width;
+    surface.height = height;
+    return surface;
+  }
+
+  function sculpture() {
+    const surface = canvas();
+    const ink = surface.getContext("2d", { willReadFrequently: true });
+    const segments = 168;
+    const sides = 32;
+    const rings = [];
+    for (let ring = 0; ring <= segments; ring += 1) {
+      const a = ring / segments * turn;
+      const vertices = [];
+      for (let side = 0; side <= sides; side += 1) {
+        const b = side / sides * turn;
+        const radial = 1.49 + 0.51 * Math.cos(3 * a) + 0.28 * Math.cos(b);
+        const x = radial * Math.cos(2 * a);
+        const y = radial * Math.sin(2 * a);
+        const z = 0.56 * Math.sin(3 * a) + 0.31 * Math.sin(b);
+        const tiltedY = y * 0.8 - z * 0.6;
+        vertices.push([360 + 123 * (x * 0.94 + tiltedY * 0.34), 189 + 84 * (-x * 0.34 + tiltedY * 0.94), y * 0.6 + z * 0.8]);
+      }
+      rings.push(vertices);
+    }
+    const faces = [];
+    for (let ring = 0; ring < segments; ring += 1) {
+      const a = (ring + 0.5) / segments * turn;
+      for (let side = 0; side < sides; side += 1) {
+        const b = (side + 0.5) / sides * turn;
+        const points = [rings[ring][side], rings[ring + 1][side], rings[ring + 1][side + 1], rings[ring][side + 1]];
+        const depth = points.reduce((sum, point) => sum + point[2], 0) / points.length;
+        const light = Math.max(0, Math.cos(b) * Math.cos(2 * a + 0.8) * 0.67 + Math.sin(b) * 0.74);
+        const specular = light ** 4;
+        const reflected = Math.max(0, Math.cos(3 * a - 0.4)) * (1 - light);
+        const shine = 38 + light * 156 + specular * 44;
+        const edge = 18 * reflected;
+        const color = "rgb(" + [shine + edge + 11, shine + 2, shine - edge + 3].map(Math.round).join(",") + ")";
+        faces.push({ depth, points, color });
+      }
+    }
+    faces.sort((a,b) => a.depth - b.depth);
+    ink.lineWidth = 1;
+    for (const { points, color } of faces) {
+      ink.beginPath();
+      ink.moveTo(points[0][0], points[0][1]);
+      for (const p of points.slice(1)) ink.lineTo(p[0],p[1]);
+      ink.closePath();
+      ink.fillStyle = ink.strokeStyle = color;
+      ink.fill();
+      ink.stroke();
+    }
+    return surface;
+  }
+
+  const original = sculpture();
+  const pixels = original.getContext("2d").getImageData(0,0,width,height).data;
+
+  function renderDots(surface, pitch, color, reverse) {
+    const ink = surface.getContext("2d");
+    ink.clearRect(0,0,width,height);
+    ink.fillStyle = color;
+    for (let y = pitch / 2; y < height; y += pitch) {
+      for (let x = pitch / 2; x < width; x += pitch) {
+        const index = (Math.floor(y) * width + Math.floor(x)) * 4;
+        const alpha = pixels[index + 3] / 255;
+        if (!alpha) continue;
+        const light = pixels[index + 1] / 255;
+        const tone = reverse ? (1 - light) * 0.87 + 0.12 : light;
+        const radius = Math.sqrt(alpha * tone) * pitch * 0.51;
+        ink.beginPath();
+        ink.arc(x,y,radius,0,turn);
+        ink.fill();
+      }
+    }
+  }
+
+  const optical = root.querySelector(".optical");
+  const lens = optical.querySelector("[data-lens-stage]");
+  const lensInk = lens.getContext("2d");
+  const pitch = optical.querySelector("[data-lens-pitch]");
+  const position = optical.querySelector("[data-lens-position]");
+  const reading = optical.querySelector("[data-lens-value]");
+  const opticalViews = [...optical.querySelectorAll("[data-optical-view]")];
+  const lensDots = canvas();
+  const lensState = { x:0.56 * width, y:height * 0.52, radius:104, view:"lens" };
+  let lastPitch = 0;
+
+  function drawLens() {
+    const gap = Number(pitch.value);
+    reading.textContent = gap;
+    if (gap !== lastPitch) {
+      renderDots(lensDots,gap,"#ffd087",false);
+      lastPitch = gap;
+    }
+    const {x,y,radius,view} = lensState;
+    lensInk.clearRect(0,0,width,height);
+    if (view === "full") {
+      lensInk.drawImage(lensDots,0,0);
+      return;
+    }
+    lensInk.drawImage(original,0,0);
+    lensInk.save();
+    lensInk.beginPath();
+    lensInk.arc(x,y,radius,0,turn);
+    lensInk.clip();
+    lensInk.fillStyle = "#161b20";
+    lensInk.fillRect(0,0,width,height);
+    lensInk.drawImage(lensDots,0,0);
+    lensInk.restore();
+    lensInk.strokeStyle = "#ffd493";
+    lensInk.lineWidth = 2;
+    lensInk.beginPath();
+    lensInk.arc(x,y,radius,0,turn);
+    lensInk.stroke();
+    for (let step = 0; step < 20; step += 1) {
+      const angle = step / 20 * turn;
+      const inner = radius + 4;
+      const outer = radius + (step % 5 === 0 ? 12 : 8);
+      lensInk.lineWidth = 1;
+      lensInk.beginPath();
+      lensInk.moveTo(x + Math.cos(angle) * inner,y + Math.sin(angle) * inner);
+      lensInk.lineTo(x + Math.cos(angle) * outer,y + Math.sin(angle) * outer);
+      lensInk.stroke();
+    }
+  }
+
+  function mode(view) {
+    lensState.view = view;
+    for (const button of opticalViews) button.setAttribute("aria-pressed",String(button.dataset.opticalView === view));
+  }
+
+  function moveLens(event) {
+    const rect = lens.getBoundingClientRect();
+    const scale = Math.min(rect.width / width,rect.height / height);
+    const x = (event.clientX - rect.left - (rect.width - width * scale) / 2) / scale;
+    const y = (event.clientY - rect.top - (rect.height - height * scale) / 2) / scale;
+    lensState.x = Math.max(width * 0.15, Math.min(width * 0.85,x));
+    lensState.y = Math.max(height * 0.15, Math.min(height * 0.85,y));
+    position.value = Math.round(lensState.x / width * 100);
+    mode("lens");
+    drawLens();
+  }
+
+  lens.addEventListener("pointerdown",event => {
+    lens.setPointerCapture(event.pointerId);
+    moveLens(event);
+  });
+  lens.addEventListener("pointermove",event => {
+    if (lens.hasPointerCapture(event.pointerId)) moveLens(event);
+  });
+  pitch.addEventListener("input",drawLens);
+  position.addEventListener("input",() => {
+    lensState.x = width * Number(position.value) / 100;
+    mode("lens");
+    drawLens();
+  });
+  for (const button of opticalViews) button.addEventListener("click",() => {
+    mode(button.dataset.opticalView);
+    drawLens();
+  });
+  drawLens();
+
+  const contact = root.querySelector(".contact");
+  const contactPrint = contact.querySelector("[data-contact-preview]");
+  const contactInk = contactPrint.getContext("2d");
+  const contactReading = contact.querySelector("[data-contact-reading]");
+  const slips = [...contact.querySelectorAll("[data-contact-pitch]")];
+  const prints = new Map();
+
+  function printSelected(selected) {
+    contactReading.firstChild.nodeValue = selected.dataset.contactPitch;
+    for (const slip of slips) slip.setAttribute("aria-pressed",String(slip === selected));
+    contactInk.clearRect(0,0,width,height);
+    contactInk.drawImage(prints.get(selected),0,0);
+  }
+
+  for (const slip of slips) {
+    const print = canvas();
+    renderDots(print,Number(slip.dataset.contactPitch),"#253c3e",true);
+    prints.set(slip,print);
+    const detail = slip.querySelector("canvas");
+    detail.getContext("2d").drawImage(print,265,88,252,126,0,0,detail.width,detail.height);
+    slip.addEventListener("click",() => printSelected(slip));
+  }
+  printSelected(slips[1]);
+
+  if (globalThis.Tweak) {
+    const tweak = new Tweak({ container:optical, onChange:drawLens });
+    tweak.addSlider(lensState,"radius",{ label:"透镜半径", min:68, max:142, step:1, unit:"px" });
+  }
+})();
+</script>

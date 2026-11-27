@@ -1,0 +1,266 @@
+<div id="dot-matrix-art-studies" class="viz-carousel" aria-label="点阵工具的三种概念风格" data-previous-label="上一种" data-next-label="下一种">
+  <section class="study" data-variant="光学折面" aria-label="光学折面">
+    <div class="study-window optical-study">
+      <header><h2>光学折面</h2><span>网格变形</span></header>
+      <figure class="study-image">
+        <canvas width="720" height="410" data-optical-art role="img" aria-label="黑白交替的方格在可移动的折缝处压缩"></canvas>
+      </figure>
+      <div class="optical-controls">
+        <label>折缝位置 <output data-fold-out>57%</output><input type="range" min="14" max="86" value="57" data-fold aria-label="折缝位置"></label>
+        <label>网格压缩 <output data-compress-out>65%</output><input type="range" min="0" max="82" value="65" data-compress aria-label="网格压缩"></label>
+      </div>
+    </div>
+  </section>
+  <section class="study" data-variant="受控扰动" aria-label="受控扰动" hidden>
+    <div class="study-window plotter-study">
+      <header><h2>受控扰动</h2><span>规则网格的不同版本</span></header>
+      <div class="plot-paper">
+        <canvas width="720" height="410" data-plot-art role="img" aria-label="绘图仪风格的线阵图案，局部有可控偏转和留空"></canvas>
+        <span class="plot-mark" aria-hidden="true"></span>
+      </div>
+      <div class="plot-controls">
+        <label>扰动量 <output data-jitter-out>28%</output><input type="range" min="0" max="72" value="28" data-jitter aria-label="扰动量"></label>
+        <div class="plot-version"><button type="button" data-seed-back aria-label="上一个版本">−</button><output data-seed-out aria-live="polite">07</output><button type="button" data-seed-next aria-label="下一个版本">+</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="study" data-variant="像素铸字" aria-label="像素铸字" hidden>
+    <div class="study-window bitmap-study">
+      <header><h2>像素铸字</h2><span>用点形重排图案</span></header>
+      <figure class="study-image">
+        <canvas width="720" height="410" data-bitmap-art role="img" aria-label="以低分辨率矩阵组成的点阵字样，可替换每格的点形"></canvas>
+      </figure>
+      <div class="stamp-strip" role="group" aria-label="更换点形">
+        <button type="button" data-stamp="square" aria-pressed="true"><i class="stamp-square" aria-hidden="true"></i>方块</button>
+        <button type="button" data-stamp="circle" aria-pressed="false"><i class="stamp-circle" aria-hidden="true"></i>圆点</button>
+        <button type="button" data-stamp="cross" aria-pressed="false"><i class="stamp-cross" aria-hidden="true"></i>十字</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+#dot-matrix-art-studies .study-window {
+  --focus:#1b211d;
+  height:417px;
+  display:grid;
+  grid-template-rows:61px minmax(0,1fr) auto;
+  overflow:hidden;
+  font:13px/1.35 "Segoe UI Variable Text","Microsoft YaHei","PingFang SC",sans-serif;
+  text-align:start;
+}
+#dot-matrix-art-studies *, #dot-matrix-art-studies *::before {box-sizing:border-box}
+#dot-matrix-art-studies header {display:flex; align-items:baseline; justify-content:space-between; gap:7px; padding:13px 14px 8px}
+#dot-matrix-art-studies h2 {margin:0; font-size:clamp(20px,3vw,31px); font-weight:830; white-space:nowrap; line-height:1.1}
+#dot-matrix-art-studies header span {font-size:11px; white-space:nowrap}
+#dot-matrix-art-studies .study-image {min-width:0; min-height:0; margin:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr)}
+#dot-matrix-art-studies canvas {display:block; width:100%; height:100%; min-width:0; min-height:0; object-fit:contain}
+#dot-matrix-art-studies button, #dot-matrix-art-studies input {font:inherit}
+#dot-matrix-art-studies button:focus-visible, #dot-matrix-art-studies input:focus-visible {outline:2px solid var(--focus); outline-offset:3px}
+#dot-matrix-art-studies label {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px}
+#dot-matrix-art-studies output {font-variant-numeric:tabular-nums}
+#dot-matrix-art-studies label input {grid-column:1 / -1; width:100%; margin:0; min-width:0}
+
+#dot-matrix-art-studies .optical-study {color:#f2eee2; background:#1e231e; border:1px solid #1e231e; --focus:#daedb2}
+#dot-matrix-art-studies .optical-study h2 {letter-spacing:-.035em}
+#dot-matrix-art-studies .optical-study header span {color:#daedb2}
+#dot-matrix-art-studies .optical-study .study-image {background:#1c211e; padding:0 12px}
+#dot-matrix-art-studies .optical-study canvas {cursor:crosshair; touch-action:none}
+#dot-matrix-art-studies .optical-controls {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 12px 12px; padding:11px 10px 10px; color:#1d231a; background:#e3edcc}
+#dot-matrix-art-studies .optical-controls input {accent-color:#273a26}
+
+#dot-matrix-art-studies .plotter-study {color:#302b37; background:#e8e6dc; border:1px solid #a9a499; --focus:#a42c24}
+#dot-matrix-art-studies .plotter-study header {border-bottom:1px solid #aaa498}
+#dot-matrix-art-studies .plotter-study header span {color:#643e3e}
+#dot-matrix-art-studies .plot-paper {position:relative; min-height:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); margin:10px 12px; background:#f9f5e9; border:1px solid #a39c90}
+#dot-matrix-art-studies .plot-mark {position:absolute; inset:6px; color:#a42c24; pointer-events:none; background:
+  linear-gradient(currentColor,currentColor) top left/11px 1px,
+  linear-gradient(currentColor,currentColor) top left/1px 11px,
+  linear-gradient(currentColor,currentColor) bottom right/11px 1px,
+  linear-gradient(currentColor,currentColor) bottom right/1px 11px;
+  background-repeat:no-repeat}
+#dot-matrix-art-studies .plot-controls {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:12px; padding:0 12px 12px}
+#dot-matrix-art-studies .plot-controls input {accent-color:#a42c24}
+#dot-matrix-art-studies .plot-version {display:flex; align-items:center; gap:6px; border:1px solid #a39c90; background:#f9f5e9; padding:3px}
+#dot-matrix-art-studies .plot-version button {min-width:28px; min-height:30px; padding:0 4px; border:0; background:#e6d9ca; color:#3e292a; font-size:17px}
+#dot-matrix-art-studies .plot-version output {min-width:22px; text-align:center; color:#982c27; font-weight:720}
+
+#dot-matrix-art-studies .bitmap-study {color:#f8edfc; background:#3c2c66; border:1px solid #3c2c66; --focus:#f3dc73}
+#dot-matrix-art-studies .bitmap-study header {background:#342657}
+#dot-matrix-art-studies .bitmap-study header span {color:#f6df8d}
+#dot-matrix-art-studies .bitmap-study .study-image {margin:9px 10px; background:#f2da76; border:2px solid #271a43}
+#dot-matrix-art-studies .stamp-strip {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:0 10px 11px}
+#dot-matrix-art-studies .stamp-strip button {min-width:0; display:flex; justify-content:center; align-items:center; gap:6px; min-height:41px; padding:5px 4px; border:1px solid #a799c5; color:#f8edfc; background:#4b3777; font-size:12px; white-space:nowrap}
+#dot-matrix-art-studies .stamp-strip button[aria-pressed="true"] {background:#f2da76; border-color:#f2da76; color:#241b3a; font-weight:700}
+#dot-matrix-art-studies .stamp-strip i {width:13px; height:13px; background:currentColor; flex:none}
+#dot-matrix-art-studies .stamp-circle {border-radius:50%}
+#dot-matrix-art-studies .stamp-cross {clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+
+@media(max-width:520px) {
+  #dot-matrix-art-studies .study-window {height:385px; grid-template-rows:55px minmax(0,1fr) auto}
+  #dot-matrix-art-studies header {padding-inline:10px}
+}
+@media(pointer:coarse) {
+  #dot-matrix-art-studies .plot-version button {min-width:44px; min-height:44px}
+  #dot-matrix-art-studies .stamp-strip button {min-height:44px}
+}
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById("dot-matrix-art-studies");
+  const width = 720, height = 410;
+  const tau = 2 * Math.PI;
+  const optical = root.querySelector("[data-optical-art]");
+  const opticalInk = optical.getContext("2d");
+  const fold = root.querySelector("[data-fold]");
+  const compress = root.querySelector("[data-compress]");
+  const foldOut = root.querySelector("[data-fold-out]");
+  const compressOut = root.querySelector("[data-compress-out]");
+
+  function drawOptical() {
+    const center = Number(fold.value) * (width / 100);
+    const squeeze = Number(compress.value) / 100;
+    foldOut.textContent = fold.value + "%";
+    compressOut.textContent = compress.value + "%";
+    opticalInk.fillStyle = "#eee9d9";
+    opticalInk.fillRect(0,0,width,height);
+    const pitch = 34;
+    const warp = (x,y) => {
+      const foldX = center + Math.sin(y / height * Math.PI * 1.25 - 0.35) * width * 0.12;
+      const distance = x - foldX;
+      return x - squeeze * distance * Math.exp(-((distance / 146) ** 2));
+    };
+    opticalInk.fillStyle = "#1d241f";
+    for (let row = -1; row <= Math.ceil(height / pitch); row += 1) {
+      for (let col = -1; col <= Math.ceil(width / pitch); col += 1) {
+        if ((row + col) % 2 !== 0) continue;
+        const y0 = row * pitch, y1 = y0 + pitch, x0 = col * pitch, x1 = x0 + pitch;
+        opticalInk.beginPath();
+        opticalInk.moveTo(warp(x0,y0),y0);
+        opticalInk.lineTo(warp(x1,y0),y0);
+        for(let y=y0+4; y<y1; y+=4) opticalInk.lineTo(warp(x1,y),y);
+        opticalInk.lineTo(warp(x1,y1),y1);
+        opticalInk.lineTo(warp(x0,y1),y1);
+        for(let y=y1-4; y>y0; y-=4) opticalInk.lineTo(warp(x0,y),y);
+        opticalInk.closePath();
+        opticalInk.fill();
+      }
+    }
+    opticalInk.fillStyle = "#bccf93";
+    opticalInk.fillRect(center - 1.5,0,3,18);
+    opticalInk.fillRect(center - 1.5,height - 18,3,18);
+  }
+  function moveFold(event) {
+    const box = optical.getBoundingClientRect();
+    const fitted = Math.min(box.width,box.height * width / height);
+    const percent = 100 * (event.clientX - box.left - (box.width - fitted) / 2) / fitted;
+    fold.value = Math.round(Math.max(14,Math.min(86,percent)));
+    drawOptical();
+  }
+  optical.addEventListener("pointerdown",event => {
+    optical.setPointerCapture(event.pointerId);
+    moveFold(event);
+  });
+  optical.addEventListener("pointermove",event => {
+    if (optical.hasPointerCapture(event.pointerId)) moveFold(event);
+  });
+  fold.addEventListener("input",drawOptical);
+  compress.addEventListener("input",drawOptical);
+
+  const plot = root.querySelector("[data-plot-art]");
+  const plotInk = plot.getContext("2d");
+  const jitter = root.querySelector("[data-jitter]");
+  const jitterOut = root.querySelector("[data-jitter-out]");
+  const seedOut = root.querySelector("[data-seed-out]");
+  let seed = 7;
+  function noise(col,row,variation) {
+    let hash = Math.imul(col + 7,1597334677) ^ Math.imul(row + 3,3812015801) ^ Math.imul(seed + variation,2246822519);
+    hash = Math.imul(hash ^ (hash >>> 15),3266489917);
+    return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
+  }
+  function drawPlot() {
+    jitterOut.textContent = jitter.value + "%";
+    seedOut.textContent = String(seed).padStart(2,"0");
+    const freedom = Number(jitter.value) / 100;
+    plotInk.fillStyle = "#f9f5e9";
+    plotInk.fillRect(0,0,width,height);
+    const spacing = 16;
+    for (let y = 24,row=0; y <= height-20; y += spacing,row++) {
+      for (let x = 26,col=0; x <= width-20; x += spacing,col++) {
+        const shiftedY = y - height * 0.5 - Math.sin(x / 127 + 0.88) * 66;
+        const focus = Math.exp(-((shiftedY / 70) ** 2));
+        const angle = -0.47 + focus * 0.9 + freedom * (noise(col,row,17) - 0.5) * 3.3;
+        const outlier = noise(col,row,34);
+        if (outlier < freedom * 0.14 && focus > 0.18) continue;
+        const half = 2.2 + 9.1 * focus + freedom * 4 * noise(col,row,51);
+        const ox = (noise(col,row,68) - 0.5) * 9 * freedom;
+        const oy = (noise(col,row,85) - 0.5) * 9 * freedom;
+        const dx = Math.cos(angle) * half, dy = Math.sin(angle) * half;
+        plotInk.beginPath();
+        plotInk.moveTo(x + ox - dx,y + oy - dy);
+        plotInk.lineTo(x + ox + dx,y + oy + dy);
+        plotInk.strokeStyle = outlier > 0.96 && focus > 0.45 ? "#a42c24" : "#473d6b";
+        plotInk.lineWidth = focus > 0.55 ? 2 : 1.15;
+        plotInk.stroke();
+      }
+    }
+  }
+  jitter.addEventListener("input",drawPlot);
+  for (const [selector,step] of [["[data-seed-back]",-1],["[data-seed-next]",1]]) {
+    root.querySelector(selector).addEventListener("click",() => {
+      seed = (seed + step + 100) % 100;
+      drawPlot();
+    });
+  }
+
+  const bitmap = root.querySelector("[data-bitmap-art]");
+  const bitmapInk = bitmap.getContext("2d");
+  const stamps = [...root.querySelectorAll("[data-stamp]")];
+  const glyphs = [
+    ["11110","11011","11011","11011","11011","11011","11110"],
+    ["01110","11011","11011","11011","11011","11011","01110"],
+    ["11111","11111","00100","00100","00100","00100","00100"],
+  ];
+  let stamp = "square";
+  function drawBitmap() {
+    const gap = 28;
+    const ox = 116, oy = 104;
+    bitmapInk.fillStyle = "#f2da76";
+    bitmapInk.fillRect(0,0,width,height);
+    for (let row = 0; row < 11; row++) {
+      for (let col = 0; col < 21; col++) {
+        bitmapInk.fillStyle = "#c6a75a";
+        bitmapInk.fillRect(ox - gap * 2 + col * gap - 1,oy - gap * 2 + row * gap - 1,2,2);
+      }
+    }
+    for (const [index,glyph] of glyphs.entries()) {
+      for (const [row,line] of glyph.entries()) {
+        for (const [col,bit] of [...line].entries()) {
+          if (bit !== "1") continue;
+          const x = ox + (index * 6 + col) * gap, y = oy + row * gap;
+          bitmapInk.fillStyle = "#2c214b";
+          if (stamp === "circle") {
+            bitmapInk.beginPath();
+            bitmapInk.arc(x,y,11,0,tau);
+            bitmapInk.fill();
+          } else if (stamp === "cross") {
+            bitmapInk.fillRect(x - 11,y - 4,22,8);
+            bitmapInk.fillRect(x - 4,y - 11,8,22);
+          } else {
+            bitmapInk.fillRect(x - 11,y - 11,22,22);
+          }
+        }
+      }
+    }
+  }
+  for (const button of stamps) button.addEventListener("click",() => {
+    stamp = button.dataset.stamp;
+    for (const option of stamps) option.setAttribute("aria-pressed",String(option === button));
+    drawBitmap();
+  });
+  drawOptical();
+  drawPlot();
+  drawBitmap();
+})();
+</script>
