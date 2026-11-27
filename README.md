@@ -3,7 +3,16 @@
 把照片变成点阵、马赛克、条纹风格的离线小工具。纯前端实现（HTML + CSS + Canvas），
 通过 WebView2 内嵌窗口打包成**单文件 Windows 程序**，双击即用，不需要打开浏览器，也不上传任何图片。
 
-当前版本：**1.1.0**
+当前版本：**1.1.0** ・ [下载最新版](https://github.com/qinfengqin21014-sys/dot-matrix-tool/releases/latest) ・ [更新日志](CHANGELOG.md)
+
+## 下载
+
+从 [Releases](https://github.com/qinfengqin21014-sys/dot-matrix-tool/releases/latest) 下载：
+
+| 文件 | 说明 |
+| --- | --- |
+| `DotMatrixTool-1.1.0-Setup.exe` | 安装版：开始菜单快捷方式 + 标准卸载项 |
+| `DotMatrixTool-1.1.0-portable.exe` | 绿色版：单文件，免安装 |
 
 ## 功能
 
@@ -22,7 +31,7 @@
 
 ### 安装包（推荐给普通用户）
 
-运行 `dist\installer\图片转点阵工具-1.1.0-安装包.exe`，按向导安装即可：
+运行安装包 `DotMatrixTool-1.1.0-Setup.exe`（可从 Releases 下载，本地构建产物在 `dist\installer\`），按向导安装即可：
 
 - 安装到当前用户目录（`%LOCALAPPDATA%\Programs\图片转点阵工具`），不需要管理员权限；
 - 自动创建开始菜单快捷方式，可选创建桌面快捷方式；
@@ -30,7 +39,7 @@
 
 ### 绿色版（免安装）
 
-双击 `dist\图片转点阵工具.exe`。程序会自己开一个独立窗口，任务栏有独立图标；
+双击 `DotMatrixTool-1.1.0-portable.exe`（本地构建产物为 `dist\图片转点阵工具.exe`）。程序会自己开一个独立窗口，任务栏有独立图标；
 重复双击只会激活已打开的窗口，不会开第二个。
 
 ### 源码模式（开发调试）
@@ -41,11 +50,11 @@
 
 效果视图（含「我的预设」与重命名/删除按钮）：
 
-![效果视图](dist/界面预览.png)
+![效果视图](docs/preview-effects.png)
 
 放大镜视图：
 
-![放大镜视图](dist/透镜预览.png)
+![放大镜视图](docs/preview-lens.png)
 
 ## 运行要求
 
